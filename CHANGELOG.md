@@ -3,6 +3,19 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.0.1] — 2027-01-01
+
+Site rebuild — the landing page now follows the dark, tight-tracked layout of a modern
+status-page style UI (near-black canvas, warm off-white text, cream pill buttons, framed
+app-window mockups, hairline cards). CSS is written from scratch for Carl Sans: no third-party
+stylesheet is copied or hot-linked.
+
+- New `index.html`: two-column hero with a "your-site.com" mockup, scroll hint, interactive
+  app-window tester (sidebar + preview pane), specimen cards, glyph grid, four install paths,
+  credit block and licence summary.
+- Fonts still inlined as base64 WOFF2, so the page makes zero network requests and works offline.
+- Layout scale matched to a 1044px measure with 8% side gutters.
+
 ## [3.0.0] — 2027-01-01
 
 First public release.
