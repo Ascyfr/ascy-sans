@@ -3,6 +3,40 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [4.1.0], 2027-01-01
+
+Hero, buttons, tester and a phone pass.
+
+**Hero**
+- The mark no longer sits in front of the wordmark. "Ascy Sans" stands on its own, split into two
+  masked words that rise at different times with a slight rotation and blur settling out, while the
+  wordmark's tracking tightens a touch as it lands. No plain fade anywhere.
+- Masked reveals across the page now carry a short blur out, so lines resolve instead of sliding.
+
+**Buttons**
+- The two hero buttons were rebuilt: the primary is a cream pill with dark type and a soft glow,
+  the secondary is a hairline outline. Clear hierarchy, still no hover animation.
+
+**Type tester**
+- Opens empty with a dim "Type here..." placeholder instead of pre-filled sample text. The
+  placeholder dims further once the line has focus.
+
+**Navigation**
+- Jumping from the nav (or any in-page link) marks where you landed: a light blooms behind that
+  section's heading and fades out, and the heading nudges in. Repeat clicks restart it.
+
+**Cursors**
+- Up to 48px, hotspots recomputed from the pack again.
+
+**Phones**
+- Fixed a real layout bug: every section sat inside a second padded wrap, so section content was
+  indented one gutter further than the hero. One gutter now, at every width, verified at 320, 360,
+  390, 430, 768, 1024 and 1440 with zero horizontal overflow.
+- Header fits down to 320px: nav icons step aside below 480 so the labels keep the space, then the
+  secondary links drop and the type tightens below 420 and 360.
+- The credit line's repo URL now wraps instead of pushing the page 27px wide on small screens.
+- og.png regenerated from the current hero.
+
 ## [4.0.0], 2027-01-01
 
 The rename, a stricter license, and a credit that follows the font.
