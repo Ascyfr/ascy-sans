@@ -2,7 +2,9 @@
 
 **A chunky, rounded sans by Ascy. Personal and commercial use, credit required.**
 
-Made by **Ascy** · [github.com/Ascyfr](https://github.com/Ascyfr)
+Made by **Ascy** · [ascy.is-a.dev](https://ascy.is-a.dev/) · [github.com/Ascyfr](https://github.com/Ascyfr)
+
+<img src="assets/logo.png" alt="Carl Sans" width="88">
 
 [![Carl Sans by Ascy](assets/badge.svg)](https://github.com/Ascyfr/carl-sans)
 
@@ -12,8 +14,9 @@ Made by **Ascy** · [github.com/Ascyfr](https://github.com/Ascyfr)
 
 ## The one rule
 
-Carl Sans is **free**, personal, commercial, unlimited projects, no signup, no payment.
-You just have to **credit Ascy as the creator**. One line, somewhere a human can see it:
+Carl Sans is released for personal and commercial work, unlimited projects, no signup.
+The one condition is that you **credit Ascy as the creator**. One line, somewhere a human can
+see it:
 
 > **Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans**
 
@@ -99,9 +102,8 @@ const carlSans = localFont({
 | `assets/CarlSans-Specimen.png` | Printable specimen sheet. |
 | `assets/badge.svg` | Optional badge for your README credit line. |
 | `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), 40px. |
-| `src/cursors.json` | The same set encoded as data URIs with their hotspots, inlined by the build. |
-| `src/build_carl_sans.py` | The whole typeface as code, every glyph is a list of curves. |
-| `tools/` | WOFF conversion, specimen renderer, demo builder. |
+| `assets/logo.png` | The Carl Sans mark, transparent. |
+| `assets/favicon.png` | Site icon, the mark on the page background. |
 | `LICENSE` | Carl Sans Attribution License 1.0. |
 
 Two weights: **Regular (400)** and **Bold (700)**. No italics yet.
@@ -150,27 +152,14 @@ Full printable ASCII, plus en dash, em dash, curly quotes and ellipsis.
 
 ---
 
-## Render it, tweak it, rebuild it
+## Change it as much as you like
 
-Carl Sans isn't a traced or downloaded font file, it's **generated from source code**. Every
-glyph is a list of quadratic/cubic curves in `src/build_carl_sans.py`, which is stroked at a
-given radius to make each weight.
+Modify, subset, add glyphs, rename your cut of it. Two conditions: **keep the credit** and **note
+that you changed it**, so nobody mistakes your version for the official release.
 
-```bash
-pip install fonttools numpy pillow opencv-python brotli
-
-python3 src/build_carl_sans.py # → fonts/ttf/*.ttf
-python3 tools/package_fonts.py # → fonts/woff2/*.woff2 + fonts/woff/*.woff
-python3 tools/make_specimen.py # → assets/CarlSans-Specimen.png
-python3 tools/make_demo.py # → index.html (fonts inlined)
-```
-
-Want bolder? Change `stroke_radius`. Want a new glyph? Add a curve list to
-`build_glyph_defs()`. One script, no design app required.
-
-**Modify it as much as you like**, just keep the credit and note that you changed it.
-
----
+The outlines in this repo are the finished product. The source they were drawn from stays with
+Ascy, so what ships here is the font itself and nothing else: no generators, no build scripts, no
+half-finished tooling to keep up to date.
 
 ## Roadmap
 

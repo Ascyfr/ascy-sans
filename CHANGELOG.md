@@ -3,6 +3,52 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.2.0], 2027-01-01
+
+Logo, tighter chrome, one icon per job, and a repo that ships only the font.
+
+**Logo**
+- The supplied mark is now the site icon and sits at the start of the wordmark: background keyed
+  out to transparency from the flat colour, trimmed to the glyph, then rendered at 256px for the
+  page and 128px on a rounded near-black tile for the favicon (so it still reads on light tab
+  bars). Both are inlined as data URIs.
+- Header brand carries the same mark and shrinks with the pill on scroll.
+
+**Removed**
+- The scroll progress hairline at the top of the page. The nav still morphs with scroll.
+- The spec line under the hero buttons (regular + bold, 101 glyphs, formats, credit required).
+- The footer's 1px rule, so the page ends on the copy alone.
+- The warranty / OFL line under the licence columns.
+
+**Icons**
+- No icon appears twice anywhere. Every symbol in the sprite is now used exactly once and each
+  one was drawn for its job: cloud, import, server and stack for the install tabs; download,
+  archive, glyph and code for the format links; five different copy marks for the five code
+  panels (copy, clipboard, terminal, brackets, quote); star, check, cross, scale, monitor, cube,
+  printer, play, github.
+- The eleven licence bullets that repeated one arrow now use a drawn rule instead of an icon.
+- Copy buttons keep distinct marks so the panels do not look cloned.
+
+**Header**
+- The bare round GitHub icon became a star button that reads "star on github", collapsing to just
+  the star on small screens.
+
+**Links**
+- Every mention of Ascy now points at https://ascy.is-a.dev/ : hero sub, credit heading, credit
+  line, footer.
+- The credit line puts the GitHub mark in front of the repo URL, on its own line.
+- The hero buttons and the four format links no longer animate at all: no underline sweep, no
+  icon nudge, no colour shift.
+
+**Punctuation cell**
+- Gets the same cursor spotlight as the marquee strips: a lit copy revealed by an eased radial
+  mask, blooming to about 130px under the pointer and fading out when it leaves.
+
+**Repo**
+- Ships the font, the CSS, the site and the licence, nothing else. The generator and build
+  tooling moved out, so there is no Python to read, run or maintain here. README rewritten to
+  match.
+
 ## [3.1.2], 2027-01-01
 
 Cursors up to 40px.
