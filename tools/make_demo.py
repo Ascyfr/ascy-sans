@@ -29,7 +29,13 @@ out = (out
        .replace("__CUR_TEXT__", CURSORS["text"][0])
        .replace("__CUR_CROSS__", CURSORS["cross"][0])
        .replace("__CUR_RESIZE__", CURSORS["resize"][0])
-       .replace("__CUR_GRAB__", CURSORS["grab"][0]))
+       .replace("__CUR_GRAB__", CURSORS["grab"][0])
+       .replace("__HOT_ARROW__", "%d %d" % tuple(CURSORS["arrow"][1:]))
+       .replace("__HOT_LINK__", "%d %d" % tuple(CURSORS["link"][1:]))
+       .replace("__HOT_TEXT__", "%d %d" % tuple(CURSORS["text"][1:]))
+       .replace("__HOT_CROSS__", "%d %d" % tuple(CURSORS["cross"][1:]))
+       .replace("__HOT_RESIZE__", "%d %d" % tuple(CURSORS["resize"][1:]))
+       .replace("__HOT_GRAB__", "%d %d" % tuple(CURSORS["grab"][1:])))
 
 dest = os.path.join(ROOT, "index.html")
 with open(dest, "w", encoding="utf-8") as fh:

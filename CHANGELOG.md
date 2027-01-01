@@ -3,6 +3,19 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.1.2], 2027-01-01
+
+Cursors up to 40px.
+
+- The 32px frames read a shade small, so each cursor is now rendered at 40px from the pack's
+  own 48px frame (shrunk, never upscaled, so the outlines stay crisp).
+- Hotspots follow the artwork: they were hardcoded next to the data URIs, which left the 40px
+  arrow pointing 2px away from its tip. They are now injected from `src/cursors.json` with the
+  rest of the cursor data, so arrow sits at 12,9, link hand at 15,8 and the cross, beam and
+  resize handles at about 18,19.
+- `SIZE` in `tools/make_cursors.py` is the single knob: change it and re-run to move the whole
+  set up or down.
+
 ## [3.1.1], 2027-01-01
 
 Cursor pack swapped, reduced-motion override removed.

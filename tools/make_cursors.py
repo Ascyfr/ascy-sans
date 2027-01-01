@@ -27,7 +27,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZE = 32  # native frame; do not upscale
+SIZE = 40  # rendered size in CSS px. Bump this and re-run to change cursor size.
 
 # key in cursors.json -> file in the pack
 MAP = {
@@ -63,12 +63,12 @@ def frames(path):
 
 
 def pick(path, size=SIZE):
-    """Return (data_uri, hotspot_x, hotspot_y) for the closest frame at `size`."""
-    best = None
-    for w, h, hot, png in frames(path):
-        if best is None or abs(w - size) < abs(best[0] - size):
-            best = (w, hot, png)
-    w, hot, png = best
+    """Return (data_uri, hotspot_x, hotspot_y) at `size`, downscaling if needed."""
+    cards = list(frames(path))
+    bigger = [c for c in cards if c[0] >= size]
+    # smallest frame that is at least `size`, else the largest available
+    best = min(bigger, key=lambda c: c[0]) if bigger else max(cards, key=lambda c: c[0])
+    w, h, hot, png = best
     if w != size:  # scale the frame and its hotspot together
         img = Image.open(io.BytesIO(png)).convert("RGBA").resize((size, size), Image.LANCZOS)
         buf = io.BytesIO()

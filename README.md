@@ -98,7 +98,7 @@ const carlSans = localFont({
 | `index.html` | Landing page: interactive specimen, install docs, glyph set. Type-led layout with no cards, smooth scroll and marquee motion, all set in Carl Sans, embedded so it works offline. |
 | `assets/CarlSans-Specimen.png` | Printable specimen sheet. |
 | `assets/badge.svg` | Optional badge for your README credit line. |
-| `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), native 32px. |
+| `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), 40px. |
 | `src/cursors.json` | The same set encoded as data URIs with their hotspots, inlined by the build. |
 | `src/build_carl_sans.py` | The whole typeface as code, every glyph is a list of curves. |
 | `tools/` | WOFF conversion, specimen renderer, demo builder. |
