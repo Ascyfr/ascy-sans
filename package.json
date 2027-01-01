@@ -1,13 +1,14 @@
 {
-  "name": "carl-sans",
-  "version": "3.2.0",
-  "description": "Carl Sans, a chunky rounded sans by Ascy. Personal and commercial use, credit required.",
+  "name": "ascy-sans",
+  "version": "4.0.0",
+  "description": "Ascy Sans, a chunky rounded sans by Ascy. Personal and commercial use, credit required. No modification, no redistribution.",
   "keywords": [
     "font",
     "typeface",
     "webfont",
     "woff2",
-    "carl-sans",
+    "ascy-sans",
+    "ascy",
     "display",
     "rounded",
     "hand-drawn"
@@ -17,23 +18,25 @@
     "name": "Ascy",
     "url": "https://ascy.is-a.dev/"
   },
-  "homepage": "https://github.com/Ascyfr/carl-sans",
+  "homepage": "https://ascyfr.github.io/ascy-sans/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ascyfr/carl-sans.git"
+    "url": "git+https://github.com/Ascyfr/ascy-sans.git"
   },
   "bugs": {
-    "url": "https://github.com/Ascyfr/carl-sans/issues"
+    "url": "https://github.com/Ascyfr/ascy-sans/issues"
   },
-  "style": "css/carl-sans.css",
+  "style": "css/ascy-sans.css",
   "files": [
     "css/",
+    "js/",
     "fonts/",
     "LICENSE",
     "ATTRIBUTION.md",
     "README.md"
   ],
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "js/ascy-sans.js"
   ]
 }

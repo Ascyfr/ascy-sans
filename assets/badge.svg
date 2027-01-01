@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="196" height="28" role="img" aria-label="Carl Sans by Ascy">
-  <rect width="196" height="28" rx="6" fill="#111113"/>
-  <rect x="112" width="84" height="28" rx="6" fill="#e2122d"/>
-  <rect x="106" width="12" height="28" fill="#e2122d"/>
-  <g fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700">
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="28" role="img" aria-label="Ascy Sans by Ascy">
+  <title>Ascy Sans by Ascy</title>
+  <rect width="196" height="28" rx="6" fill="#131313"/>
+  <rect x="112" width="84" height="28" rx="6" fill="#e3b341"/>
+  <rect x="106" width="12" height="28" fill="#e3b341"/>
+  <g fill="#f5ece4" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700">
     <text x="12" y="18">font</text>
-    <text x="122" y="18">Ascy</text>
+    <text x="46" y="18">Ascy Sans</text>
   </g>
-  <g fill="#c9c9d1" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" font-weight="700">
-    <text x="46" y="18">Carl Sans</text>
+  <g fill="#131313" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700">
+    <text x="124" y="18">by Ascy</text>
   </g>
 </svg>

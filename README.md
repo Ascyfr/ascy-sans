@@ -1,30 +1,31 @@
-# Carl Sans
+# Ascy Sans
 
 **A chunky, rounded sans by Ascy. Personal and commercial use, credit required.**
 
 Made by **Ascy** · [ascy.is-a.dev](https://ascy.is-a.dev/) · [github.com/Ascyfr](https://github.com/Ascyfr)
 
-<img src="assets/logo.png" alt="Carl Sans" width="88">
+<img src="assets/logo.png" alt="Ascy Sans" width="88">
 
-[![Carl Sans by Ascy](assets/badge.svg)](https://github.com/Ascyfr/carl-sans)
+[![Ascy Sans by Ascy](assets/badge.svg)](https://github.com/Ascyfr/ascy-sans)
 
-![Carl Sans specimen](assets/CarlSans-Specimen.png)
+![Ascy Sans](assets/og.png)
 
 ---
 
 ## The one rule
 
-Carl Sans is released for personal and commercial work, unlimited projects, no signup.
-The one condition is that you **credit Ascy as the creator**. One line, somewhere a human can
-see it:
+Ascy Sans is released for personal and commercial work, unlimited projects, no signup. The one
+condition is that you **credit Ascy as the creator**. One line, somewhere a human can see it:
 
-> **Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans**
+> **Ascy Sans by Ascy, https://github.com/Ascyfr/ascy-sans**
 
-That's it. Full terms in [LICENSE](LICENSE) · copy-paste credit snippets in [ATTRIBUTION.md](ATTRIBUTION.md).
+Two things come with that: **the font files stay as they are** (no edits, no subsets, no renamed
+copies) and **they do not travel** (no re-uploading, no bundling into templates or packages). Full
+terms in [LICENSE](LICENSE) · copy-paste credit lines in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ```html
 <!-- footer, /credits, /about, or CREDITS.md -->
-<a href="https://github.com/Ascyfr/carl-sans">Carl Sans by Ascy</a>
+<a href="https://github.com/Ascyfr/ascy-sans">Ascy Sans by Ascy</a>
 ```
 
 ---
@@ -34,41 +35,49 @@ That's it. Full terms in [LICENSE](LICENSE) · copy-paste credit snippets in [AT
 ### 1. CDN, nothing to download (fastest)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/css/ascy-sans.css">
+<script src="https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/js/ascy-sans.js"></script>
 ```
 
 ```css
-h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }
+h1 { font-family: "Ascy Sans", sans-serif; font-weight: 700; }
 ```
 
-Pin a version in production (`@main` → `@v3.0.0`) so an update can't surprise you.
+The second line is optional and prints the credit in every visitor's console. CSS cannot write to
+the console, so a script is the only way to do it automatically.
+
+Pin a version in production (`@main` → `@v4.0.0`) so an update cannot surprise you.
 
 ### 2. Self-host
 
 ```bash
-git clone https://github.com/Ascyfr/carl-sans
+git clone https://github.com/Ascyfr/ascy-sans
 ```
 
-Copy `css/carl-sans.css` + the `fonts/` folder into your project and link the stylesheet, the CSS uses relative paths, so it just works:
+Copy `css/ascy-sans.css` and the `fonts/` folder into **your own project** and link the stylesheet.
+The CSS uses relative paths, so it just works:
 
 ```html
-<link rel="stylesheet" href="/css/carl-sans.css">
+<link rel="stylesheet" href="/css/ascy-sans.css">
 ```
+
+Self-hosting on your own site is fine. Putting the files into something you publish or hand out is
+redistribution and needs a separate license, so ask first.
 
 ### 3. Raw `@font-face` (no CSS file at all)
 
 ```css
 @font-face {
- font-family: "Carl Sans";
- src: url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/fonts/woff2/CarlSans-Regular.woff2") format("woff2"),
- url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/fonts/woff/CarlSans-Regular.woff") format("woff");
+ font-family: "Ascy Sans";
+ src: url("https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/fonts/woff2/AscySans-Regular.woff2") format("woff2"),
+ url("https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/fonts/woff/AscySans-Regular.woff") format("woff");
  font-weight: 400;
  font-display: swap;
 }
 @font-face {
- font-family: "Carl Sans";
- src: url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/fonts/woff2/CarlSans-Bold.woff2") format("woff2"),
- url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/fonts/woff/CarlSans-Bold.woff") format("woff");
+ font-family: "Ascy Sans";
+ src: url("https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/fonts/woff2/AscySans-Bold.woff2") format("woff2"),
+ url("https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/fonts/woff/AscySans-Bold.woff") format("woff");
  font-weight: 700;
  font-display: swap;
 }
@@ -79,10 +88,10 @@ Copy `css/carl-sans.css` + the `fonts/` folder into your project and link the st
 ```js
 import localFont from "next/font/local";
 
-const carlSans = localFont({
+const ascySans = localFont({
  src: [
- { path: "./fonts/CarlSans-Regular.woff2", weight: "400", style: "normal" },
- { path: "./fonts/CarlSans-Bold.woff2", weight: "700", style: "normal" },
+ { path: "./fonts/AscySans-Regular.woff2", weight: "400", style: "normal" },
+ { path: "./fonts/AscySans-Bold.woff2", weight: "700", style: "normal" },
  ],
  display: "swap",
 });
@@ -97,16 +106,32 @@ const carlSans = localFont({
 | `fonts/woff2/` | **Use these on the web.** ~15 KB per weight. |
 | `fonts/woff/` | Fallback for ancient browsers. |
 | `fonts/ttf/` | Desktop install (Windows/macOS/Linux), mobile, Photoshop, Figma, print. |
-| `css/carl-sans.css` | Ready-made `@font-face` rules + `.carl-sans` helpers. |
-| `index.html` | Landing page: interactive specimen, install docs, glyph set. Type-led layout with no cards, smooth scroll and marquee motion, all set in Carl Sans, embedded so it works offline. |
-| `assets/CarlSans-Specimen.png` | Printable specimen sheet. |
+| `css/ascy-sans.css` | Ready-made `@font-face` rules + `.ascy-sans` helpers. |
+| `js/ascy-sans.js` | One-liner that prints the credit in the visitor's console. |
+| `index.html` | Landing page: interactive specimen, install docs, glyph set. Type-led layout with no cards, smooth scroll and marquee motion, all set in Ascy Sans, embedded so it works offline. |
 | `assets/badge.svg` | Optional badge for your README credit line. |
-| `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), 40px. |
-| `assets/logo.png` | The Carl Sans mark, transparent. |
+| `assets/logo.png` | The Ascy Sans mark, transparent. |
 | `assets/favicon.png` | Site icon, the mark on the page background. |
-| `LICENSE` | Carl Sans Attribution License 1.0. |
+| `assets/og.png` | The hero shot used for social previews. |
+| `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), 44px. |
+| `LICENSE` | Ascy Sans License 1.0. |
 
 Two weights: **Regular (400)** and **Bold (700)**. No italics yet.
+
+---
+
+## The console credit
+
+Drop this on any page that uses the font:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/js/ascy-sans.js"></script>
+```
+
+Every visitor's DevTools console then gets a small note with the repo and
+[ascy.is-a.dev](https://ascy.is-a.dev/). It is about 1 KB, has no dependencies, does nothing else,
+and runs once even if the script is included twice. The font file also carries the repo and the
+author URL in its name table, so the credit travels inside the binary as well.
 
 ---
 
@@ -114,16 +139,17 @@ Two weights: **Regular (400)** and **Bold (700)**. No italics yet.
 
 | | |
 | --- | --- |
-| Family | Carl Sans |
+| Family | Ascy Sans |
 | Styles | Regular 400, Bold 700 |
-| Version | 3.000 |
+| Version | 3.100 |
 | Units per em | 1000 |
-| Ascender / Descender | 780 / −240 (line gap 80) |
+| Ascender / Descender | 780 / -240 (line gap 80) |
 | Cap height / x-height | 620 / 465 |
 | Glyph count | 103 (incl. `.notdef`) |
 | Format | TrueType outlines (`glyf`), 2 weights |
 | Embedding flag | `fsType 0`, installable: free web & app embedding |
 | Vendor ID | `ASCY` |
+| Designer | Ascy, [ascy.is-a.dev](https://ascy.is-a.dev/) |
 | File size | 38 KB `.ttf` · 15 KB `.woff2` per weight |
 
 ### Character set, 102 characters
@@ -152,14 +178,16 @@ Full printable ASCII, plus en dash, em dash, curly quotes and ellipsis.
 
 ---
 
-## Change it as much as you like
+## Use it, do not edit it
 
-Modify, subset, add glyphs, rename your cut of it. Two conditions: **keep the credit** and **note
-that you changed it**, so nobody mistakes your version for the official release.
+What ships in this repo is the finished font. The source it was drawn from stays with Ascy, and
+the files themselves are meant to stay exactly as they are: no edits, no subsets, no re-exports,
+no derivative fonts, no renamed copies.
 
-The outlines in this repo are the finished product. The source they were drawn from stays with
-Ascy, so what ships here is the font itself and nothing else: no generators, no build scripts, no
-half-finished tooling to keep up to date.
+If you need something this version does not have (an accent set, another weight, a subset for a
+specific platform), ask instead of forking. Ascy can usually sort it out.
+
+---
 
 ## Roadmap
 
@@ -170,15 +198,16 @@ half-finished tooling to keep up to date.
 - [ ] Variable font (`wght` axis)
 - [ ] `SS01` alternate glyphs (the flat-topped `9`, chunky `a`)
 
-Open an issue if you want one of these sooner.
+Open an issue or reach out on [ascy.is-a.dev](https://ascy.is-a.dev/) if you want one of these
+sooner.
 
 ---
 
 ## Credits & provenance
 
-- **Typeface, outlines, build system: Ascy** (2027). © Ascy.
+- **Typeface, outlines, design: Ascy** (2027). © Ascy.
 - Design brief came from a typeface shown in a **yikes** video, [youtube.com/watch?v=yl2aehHilkU](https://www.youtube.com/watch?v=yl2aehHilkU)
- ([channel](https://www.youtube.com/@yikes)). Carl Sans is an **original re-drawing** made from
+ ([channel](https://www.youtube.com/@yikes)). Ascy Sans is an **original re-drawing** made from
  scratch in code: it is not extracted, decompiled or copied from any font file, and no third-party
  font binary or video frame is redistributed in this repo. It's an homage, not a clone.
 - Built with [fontTools](https://github.com/fonttools/fonttools), NumPy, Pillow & OpenCV.
@@ -190,16 +219,16 @@ open an issue and it'll be sorted.
 
 ## License
 
-**Carl Sans Attribution License 1.0** (CSAL-1.0), free to use, modify, embed and redistribute,
-including commercially. **Credit required.** You may not resell the font files themselves or
-claim authorship.
+**Ascy Sans License 1.0** (ASY-1.0). Use it on your own projects, personal or commercial, with
+**credit required**. You may not **modify** the font files, you may not **redistribute** them, and
+you may not sell the files themselves or claim authorship.
 
 → Read [LICENSE](LICENSE) (it's short and in plain English) · [ATTRIBUTION.md](ATTRIBUTION.md) for
 copy-paste credit lines.
 
-Need **SIL OFL 1.1** or **CC BY 4.0** for your project's policy? Open an issue, Ascy can
-dual-license it.
+Need different terms for your project (SIL OFL 1.1, CC BY 4.0, a redistribution license for a
+theme or starter kit)? Ask, Ascy can license it that way.
 
 ```
-Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans
+Ascy Sans by Ascy, https://github.com/Ascyfr/ascy-sans
 ```

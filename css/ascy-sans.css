@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Ascy Sans, by Ascy  ·  https://github.com/Ascyfr/ascy-sans
+   --------------------------------------------------------------------------
+   Ascy Sans License 1.0 (ASY-1.0): use it on your own projects, personal and
+   commercial, and credit Ascy as the creator. You may not modify or
+   redistribute the font files. Full terms in LICENSE.
+
+   Self hosted (paths are relative, drop this next to the fonts folder):
+     <link rel="stylesheet" href="/css/ascy-sans.css">
+
+   Hosted (served straight from the GitHub CDN):
+     <link rel="stylesheet"
+           href="https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/css/ascy-sans.css">
+
+   Console credit is a separate one liner, because CSS cannot write to the
+   console:  <script src="https://cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/js/ascy-sans.js"></script>
+   ========================================================================== */
+
+@font-face {
+  font-family: "Ascy Sans";
+  src: url("../fonts/woff2/AscySans-Regular.woff2") format("woff2"),
+       url("../fonts/woff/AscySans-Regular.woff") format("woff"),
+       url("../fonts/ttf/AscySans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ascy Sans";
+  src: url("../fonts/woff2/AscySans-Bold.woff2") format("woff2"),
+       url("../fonts/woff/AscySans-Bold.woff") format("woff"),
+       url("../fonts/ttf/AscySans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Opt-in helpers ---------------------------------------------------------- */
+.ascy-sans {
+  font-family: "Ascy Sans", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+}
+
+.ascy-sans-display {
+  font-family: "Ascy Sans", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}

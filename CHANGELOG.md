@@ -3,6 +3,52 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [4.0.0], 2027-01-01
+
+The rename, a stricter license, and a credit that follows the font.
+
+**Name**
+- Carl Sans is now **Ascy Sans**. The rename went into the binaries, not just the labels: family
+  name, full name, PostScript name, unique ID, designer, vendor URL and license fields, all
+  rewritten in both weights and re-exported to woff2 and woff. Files are now
+  `AscySans-Regular.*` and `AscySans-Bold.*`.
+- Repo moved to https://github.com/Ascyfr/ascy-sans, so the site is
+  https://ascyfr.github.io/ascy-sans/ and the CDN path is
+  `cdn.jsdelivr.net/gh/Ascyfr/ascy-sans@main/...`. CSS renamed to `css/ascy-sans.css`.
+
+**Mark**
+- The logo is an A, drawn from the bold A of the typeface itself so the mark and the wordmark are
+  the same hand. Grey, not cream, so it sits back from the wordmark. The favicon uses the same
+  mark on a near-black tile so it reads on light and dark tab bars.
+
+**License, ASY-1.0**
+- Rewritten. Use on your own projects stays free with credit required. **Modification is out**:
+  no edits, subsets, conversions, renamed copies or derivative fonts. **Redistribution is out**:
+  no re-uploads, no bundling into templates, themes, starter kits or packages. Web embedding on
+  your own site is explicitly allowed and is not redistribution. The license text travels with the
+  files.
+- The licence columns on the site were flipped to match, and the copy no longer offers modifying
+  the font as something you can do.
+
+**Console credit**
+- New `js/ascy-sans.js`: a 1 KB, dependency free one liner that prints the repo and
+  https://ascy.is-a.dev/ in the console of any site that uses the font. It runs once, guards
+  against double inclusion, and is silent if the console is unavailable. CSS cannot write to the
+  console, so this is the only way to make the credit automatic. The name table carries the same
+  URLs for anyone inspecting the font.
+- The site's own recommended CDN snippet includes it, and the site itself runs it.
+
+**Site**
+- Nav links carry icons: keyboard, grid, plug, rosette and shield, one per link, still no icon
+  used twice anywhere.
+- Star button uses GitHub's own star glyph, filled in GitHub's star yellow.
+- Hero buttons lost their arrows and became real buttons: `#131313` surface, hairline border,
+  inner highlight, so they read as buttons at a glance. Still no hover animation.
+- Cursor set bumped from 40px to 44px, hotspots recomputed from the pack.
+- SEO: canonical URL, author and creator tags naming Ascy, Open Graph and Twitter card tags, a
+  schema.org CreativeWork block naming Ascy as creator, and `assets/og.png`, a screenshot of the
+  hero section, as the social image. The old specimen PNG is gone from the README and the repo.
+
 ## [3.2.0], 2027-01-01
 
 Logo, tighter chrome, one icon per job, and a repo that ships only the font.
