@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090a">
-<title>Carl Sans — free font by Ascy</title>
-<meta name="description" content="Carl Sans is a chunky, rounded display font by Ascy. Free for personal and commercial use — credit required.">
-<meta property="og:title" content="Carl Sans — free font by Ascy">
-<meta property="og:description" content="A chunky, rounded display font by Ascy. Free for personal and commercial use — credit required.">
+<title>Carl Sans by Ascy</title>
+<meta name="description" content="Carl Sans, a chunky rounded sans by Ascy. Two weights, a full character set, and a short licence that asks for one thing: credit.">
+<meta property="og:title" content="Carl Sans by Ascy">
+<meta property="og:description" content="A chunky rounded sans by Ascy. Two weights, a full character set, credit required.">
 <style>
   @font-face{font-family:"Carl Sans";src:url(data:font/woff2;base64,__REG_WOFF2__) format("woff2");font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:"Carl Sans";src:url(data:font/woff2;base64,__BOLD_WOFF2__) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
   :root{
     --bg:#09090a;
-    --bg-2:#0c0c0d;
     --line:rgba(255,255,255,.10);
     --line-2:rgba(255,255,255,.18);
     --text:#f5f2ef;
@@ -27,16 +26,27 @@
     --sans:"Carl Sans","Trebuchet MS",system-ui,sans-serif;
     --side:clamp(20px,7vw,120px);
     --ease:cubic-bezier(.16,1,.3,1);
+
+    /* cursor set, hotspots included */
+    --cur:url("__CUR_ARROW__") 5 2;
+    --cur-link:url("__CUR_LINK__") 18 6;
+    --cur-text:url("__CUR_TEXT__") 23 24;
+    --cur-zoom:url("__CUR_PRECISION__") 23 23;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;
        font-size:14.5px;line-height:1.62;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;
-       text-rendering:optimizeLegibility;overflow-x:hidden}
+       text-rendering:optimizeLegibility;overflow-x:hidden;
+       cursor:var(--cur),auto}
+  a,button,summary,label,[role="button"],[data-p],.cp,.pre button,.wsel button,.tabs button,
+  .files a,.ico-link,.brand{cursor:var(--cur-link),pointer}
+  .stage,.stage *{cursor:var(--cur-text),text}
+  .strip,.strip *{cursor:var(--cur-zoom),crosshair}
   ::selection{background:var(--cream);color:#1a1516}
   a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0}
   svg{display:block}
   .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;
        stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -45,16 +55,13 @@
 
   .wrap{padding:0 var(--side)}
   .inner{max-width:1044px;margin:0 auto}
-  .mid{display:flex;align-items:center;gap:8px}
-  .dim{color:var(--dim)}
   .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--deep);
        vertical-align:middle;margin:0 9px;flex:none}
 
-  /* ── scroll progress hairline ─────────────────────────────── */
   #prog{position:fixed;top:0;left:0;height:1.5px;width:100%;background:rgba(245,236,228,.55);
         transform:scaleX(0);transform-origin:0 50%;z-index:100;will-change:transform}
 
-  /* ── nav: floating, rounded, glassy ──────────────────────── */
+  /* nav: floating pill, morphs on scroll */
   .nav{position:fixed;top:14px;left:var(--side);right:var(--side);max-width:1044px;
        margin-inline:auto;z-index:90;height:56px;
        display:flex;align-items:center;padding:0 10px 0 20px;
@@ -63,22 +70,30 @@
        -webkit-backdrop-filter:blur(20px) saturate(1.35);
        backdrop-filter:blur(20px) saturate(1.35);
        box-shadow:0 18px 44px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.04);
-       will-change:transform;
-       transition:transform .55s var(--ease),background .45s ease,
-                  border-color .45s ease,box-shadow .45s ease}
-  .nav.solid{background:rgba(14,14,16,.86);border-color:rgba(255,255,255,.14);
-             box-shadow:0 22px 50px -24px rgba(0,0,0,1),inset 0 1px 0 rgba(255,255,255,.05)}
+       will-change:height,max-width,background,box-shadow;
+       transition:height .55s var(--ease),max-width .65s var(--ease),
+                  padding .55s var(--ease),background .5s ease,border-color .5s ease,
+                  box-shadow .5s ease}
+  .nav.scrolled{height:46px;max-width:964px;padding:0 8px 0 17px;
+                background:rgba(12,12,14,.88);border-color:rgba(255,255,255,.15);
+                box-shadow:0 22px 54px -26px rgba(0,0,0,1),inset 0 1px 0 rgba(255,255,255,.06)}
   .nav .inner{display:flex;align-items:center;width:100%;gap:24px}
-  .brand{font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+  .brand{font-weight:700;font-size:16.5px;letter-spacing:-.01em;
+         transition:font-size .55s var(--ease)}
+  .nav.scrolled .brand{font-size:15px}
   .nav nav{display:flex;gap:18px;margin-left:auto;align-items:center}
-  .nav nav a{font-size:13px;color:var(--dim);transition:color .25s}
+  .nav nav a{font-size:13px;color:var(--dim);transition:color .25s,font-size .5s var(--ease)}
   .nav nav a:hover{color:var(--text)}
+  .nav.scrolled nav a{font-size:12.5px}
   .nav .ico-link{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;
                  color:var(--dim);background:rgba(255,255,255,.05);
-                 transition:color .25s,background .25s,transform .35s var(--ease)}
-  .nav .ico-link:hover{color:var(--text);background:rgba(255,255,255,.11);transform:translateY(-1px)}
+                 transition:color .25s,background .25s,transform .35s var(--ease),
+                            width .5s var(--ease),height .5s var(--ease)}
+  .nav .ico-link:hover{color:var(--text);background:rgba(255,255,255,.12);transform:scale(1.06)}
+  .nav.scrolled .ico-link{width:30px;height:30px}
   @media(max-width:860px){
     .nav{top:10px;padding:0 8px 0 16px}
+    .nav.scrolled{max-width:calc(100% - 28px)}
     .nav nav{gap:13px}
     .nav nav a.tx{font-size:12.5px}
     .nav nav a.tx.opt{display:none}
@@ -89,22 +104,20 @@
     .nav{height:52px}
   }
 
-  /* ── line masks (reveal by translate, never opacity) ──────── */
+  /* masked line reveals */
   .m{display:block;overflow:hidden}
   .m > span{display:block;transform:translateY(112%);
             transition:transform 1.05s var(--ease);will-change:transform}
   .in .m > span,.m.in > span{transform:translateY(0)}
   .m:nth-child(2) > span{transition-delay:.07s}
   .m:nth-child(3) > span{transition-delay:.14s}
-  .m:nth-child(4) > span{transition-delay:.21s}
 
-  /* ── hero ─────────────────────────────────────────────────── */
-  .hero{padding:150px 0 0}
-  .eyebrow{font-size:12.5px;color:var(--deep);letter-spacing:.01em;margin-bottom:26px}
-  h1{margin:0;font-weight:700;font-size:clamp(46px,8.4vw,104px);line-height:.94;
-     letter-spacing:-.038em}
-  .hero .sub{margin:30px 0 0;max-width:52ch;color:var(--soft);font-size:15.5px;line-height:1.6}
-  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:34px;margin:38px 0 0}
+  /* hero */
+  .hero{padding:168px 0 0}
+  h1{margin:0;font-weight:700;font-size:clamp(58px,12vw,148px);line-height:.88;
+     letter-spacing:-.045em}
+  .hero .sub{margin:32px 0 0;max-width:50ch;color:var(--soft);font-size:15.5px;line-height:1.62}
+  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:34px;margin:40px 0 0}
   .act{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;
        letter-spacing:-.01em;position:relative;padding-bottom:3px}
   .act:after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;
@@ -115,29 +128,41 @@
   .act:hover .ico{transform:translateX(3px)}
   .act.primary{color:var(--cream)}
   .act.primary:hover .ico{transform:translateY(3px)}
-  .facts{margin:44px 0 0;font-size:13px;color:var(--deep);display:flex;flex-wrap:wrap;align-items:center}
+  .facts{margin:46px 0 0;font-size:13px;color:var(--deep);display:flex;flex-wrap:wrap;align-items:center}
 
-  /* ── marquee strips ──────────────────────────────────────── */
-  /* full-bleed: break out of the side gutters */
-  .strip{margin:74px calc(var(--side) * -1) 0;overflow:hidden;user-select:none;pointer-events:none}
-  .strip .row{display:flex;width:max-content;will-change:transform}
-  .strip .seq{display:flex;align-items:center;gap:0;padding-right:0;white-space:nowrap}
-  .strip .seq{font-size:clamp(34px,5.2vw,62px);font-weight:700;line-height:1.34;
-           letter-spacing:-.02em;color:#212124;padding-right:.1em}
+  /* marquee strips with cursor spotlight */
+  .strips{margin:76px calc(var(--side) * -1) 0}
+  .strip{position:relative;overflow:hidden;user-select:none;isolation:isolate}
   .strip.s2{margin-top:2px}
+  .strip .row{display:flex;width:max-content;will-change:transform}
+  .strip .seq{font-size:clamp(34px,5.2vw,62px);font-weight:700;line-height:1.34;
+              letter-spacing:-.02em;color:#212124;padding-right:.1em;white-space:nowrap}
   .strip.s2 .seq{font-weight:400;color:#191919}
+  /* the lit copy sits exactly on top of the dim one, revealed by a moving spotlight */
+  .strip .row.lit{position:absolute;top:0;left:0;pointer-events:none}
+  .strip .row.lit .seq{color:#fff}
+  .strip.s2 .row.lit .seq{font-weight:400;color:#fff}
+  /* one mask per layer: the wrapper fades the block at both edges, the lit row
+     carries the spotlight. (Stacking two masks on one element with
+     mask-composite:intersect silently drops the reveal in Chrome.) */
+  .strips{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  }
+  .strip .row.lit{
+    -webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),
+                        #000 52%,rgba(0,0,0,.45) 74%,transparent 100%);
+    mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),
+                        #000 52%,rgba(0,0,0,.45) 74%,transparent 100%);
+  }
 
-  /* ── sections ─────────────────────────────────────────────── */
   section{padding:118px 0 0}
-  .tag{font-size:12px;color:var(--deep);letter-spacing:.12em;text-transform:uppercase;
-       margin:0 0 18px;display:flex;align-items:center;gap:10px}
-  .tag b{color:var(--pink);font-weight:700}
   h2{margin:0;font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.02;
      letter-spacing:-.03em;max-width:24ch}
   .lead{margin:18px 0 0;color:var(--dim);font-size:15px;max-width:54ch}
 
-  /* ── try it ───────────────────────────────────────────────── */
-  .typein{margin:52px 0 0}
+  /* try it */
+  .typein{margin:54px 0 0}
   .stage{font-size:clamp(34px,6vw,76px);line-height:1.06;letter-spacing:-.025em;
          font-weight:400;outline:none;min-height:1.1em;word-break:break-word;
          border-bottom:1px solid var(--line);padding-bottom:22px;transition:border-color .4s}
@@ -154,9 +179,9 @@
   .wsel button.on{color:var(--text)}
   .wsel button.on:after{transform:scaleX(1)}
   .rng{-webkit-appearance:none;appearance:none;width:min(260px,40vw);height:1.5px;background:var(--line-2);
-       outline:none;cursor:pointer}
+       outline:none}
   .rng::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
-       background:var(--cream);cursor:grab;transition:transform .25s var(--ease)}
+       background:var(--cream);transition:transform .25s var(--ease)}
   .rng::-webkit-slider-thumb:active{transform:scale(1.25)}
   .rng::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--cream)}
   .sizer{min-width:44px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -164,8 +189,8 @@
   .pre button{font-size:13.5px;color:var(--deep);transition:color .25s,transform .35s var(--ease)}
   .pre button:hover{color:var(--text);transform:translateY(-1px)}
 
-  /* ── specimen ─────────────────────────────────────────────── */
-  .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px 64px;margin:56px 0 0}
+  /* specimen */
+  .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px 64px;margin:58px 0 0}
   @media(max-width:800px){.spec-grid{grid-template-columns:1fr;gap:44px}}
   .spec-grid .cell > .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);
         margin-bottom:14px}
@@ -178,18 +203,16 @@
   .wt{display:flex;flex-direction:column;gap:4px}
   .wt span{font-size:clamp(22px,2.8vw,30px);letter-spacing:-.02em}
 
-  /* ── glyph grid (no boxes) ────────────────────────────────── */
-  .glyphs{display:flex;flex-wrap:wrap;gap:2px 0;margin:44px 0 0}
+  /* glyph grid: magnetic hover */
+  .glyphs{display:flex;flex-wrap:wrap;margin:46px 0 0;position:relative}
   .glyphs span{display:grid;place-items:center;width:33px;height:38px;font-size:19px;
-       color:var(--soft);transition:color .2s,transform .45s var(--ease);
-       will-change:transform}
-  .glyphs span:hover{color:var(--cream);transform:translateY(-4px) scale(1.18)}
+       color:var(--soft);will-change:transform;
+       transition:transform .45s var(--ease),color .4s ease}
   @media(max-width:640px){.glyphs span{width:27px;height:34px;font-size:16px}}
 
-  /* ── install ──────────────────────────────────────────────── */
-  .tabs{display:flex;flex-wrap:wrap;gap:26px;margin:48px 0 0}
-  .tabs button{font-size:14px;color:var(--deep);position:relative;padding-bottom:3px;
-               transition:color .3s}
+  /* install */
+  .tabs{display:flex;flex-wrap:wrap;gap:26px;margin:50px 0 0}
+  .tabs button{font-size:14px;color:var(--deep);position:relative;padding-bottom:3px;transition:color .3s}
   .tabs button:after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;
        background:var(--cream);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
   .tabs button:hover{color:var(--soft)}
@@ -198,59 +221,75 @@
   .panel{display:none;margin:30px 0 0}
   .panel.on{display:block;animation:rise .7s var(--ease) both}
   @keyframes rise{from{transform:translateY(14px)}to{transform:translateY(0)}}
-  .snip{position:relative;padding:2px 0 2px 22px;border-left:1px solid var(--line)}
+
+  .snip{position:relative;padding:2px 0 2px 22px;border-left:1px solid var(--line);
+        transition:border-color .4s ease}
+  .snip:hover{border-left-color:rgba(245,236,228,.55)}
   .snip pre{margin:0;font-family:inherit;letter-spacing:0;font-size:13px;line-height:1.95;
-            color:var(--soft);overflow-x:auto;white-space:pre}
-  .snip .c{color:var(--deep)}
-  .snip .t{color:#e9c9d2}
-  .snip .a{color:#a8c9a0}
+            color:var(--soft);overflow-x:auto;white-space:pre;font-family:inherit}
+  .snip code{display:block;min-width:max-content}
+  .snip .ln{display:block;transition:background .25s ease,box-shadow .25s ease;
+            margin-left:-22px;padding-left:22px}
+  .snip .ln:hover{background:rgba(255,255,255,.045);
+                  box-shadow:inset 2px 0 0 rgba(245,236,228,.6)}
+  /* syntax colours */
+  .h-c{color:#6a6562;font-style:italic}
+  .h-t{color:#e6a4b4}
+  .h-a{color:#9ed49a}
+  .h-s{color:#e6ca92}
+  .h-k{color:#c3b0e8}
+  .h-n{color:#e9b59d}
+  .h-p{color:#8a8480}
   .cp{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:6px;
       font-size:12px;color:var(--deep);opacity:0;transition:color .25s,opacity .25s}
   .snip:hover .cp,.cp:focus-visible{opacity:1}
-  @media (hover: none){.cp{opacity:1}}  /* no hover to reveal it on touch */
+  @media (hover: none){.cp{opacity:1}}
   .cp:hover{color:var(--cream)}
-  .files{display:flex;flex-wrap:wrap;gap:10px 34px;margin:34px 0 0;font-size:13px;color:var(--deep)}
+  .files{display:flex;flex-wrap:wrap;gap:10px 34px;margin:36px 0 0;font-size:13px;color:var(--deep)}
   .files a{transition:color .25s;display:inline-flex;align-items:center;gap:7px}
+  .files a .ico{transition:transform .4s var(--ease)}
   .files a:hover{color:var(--text)}
+  .files a:hover .ico{transform:translateY(2px)}
 
-  /* ── credit ───────────────────────────────────────────────── */
-  .credit{margin:52px 0 0}
+  /* credit */
+  .credit{margin:54px 0 0}
   .cline{font-weight:700;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.025em;line-height:1.18}
   .cline a{color:var(--cream);position:relative;white-space:nowrap}
   .cline a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
        background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--ease)}
   .cline a:hover:after{transform:scaleX(1)}
-  .where{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:46px 0 0;
+  .where{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:48px 0 0;
          font-size:13.5px;color:var(--dim)}
   @media(max-width:800px){.where{grid-template-columns:repeat(2,1fr)}}
   .where .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);
             margin-bottom:6px;display:flex;align-items:center;gap:7px}
   .where .k .ico{width:13px;height:13px}
 
-  /* ── license ──────────────────────────────────────────────── */
-  .lic{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:52px 0 0}
+  /* license */
+  .lic{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:54px 0 0}
   @media(max-width:860px){.lic{grid-template-columns:1fr;gap:34px}}
   .lic h3{margin:0 0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
   .lic h3 .ico{width:16px;height:16px}
   .lic ul{margin:0;padding:0;list-style:none;color:var(--dim);font-size:13.5px}
-  .lic li{padding:7px 0;border-top:1px solid rgba(255,255,255,.055);display:flex;gap:9px}
+  .lic li{padding:7px 0;border-top:1px solid rgba(255,255,255,.055);display:flex;gap:9px;
+          transition:color .25s,transform .35s var(--ease)}
+  .lic li:hover{color:var(--text);transform:translateX(3px)}
   .lic li:first-child{border-top:0}
   .lic li .ico{width:12px;height:12px;margin-top:6px;opacity:.55}
-  .fine{margin:30px 0 0;font-size:12.5px;color:var(--deep)}
+  .fine{margin:32px 0 0;font-size:12.5px;color:var(--deep)}
 
-  /* ── footer ───────────────────────────────────────────────── */
   footer{margin:120px 0 0;padding:34px 0 54px;border-top:1px solid var(--line)}
   footer .inner{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-start;justify-content:space-between}
   footer .brand{font-size:15px}
-  footer .fm{font-size:12.5px;color:var(--deep);margin-top:5px;max-width:34ch}
+  footer .fm{font-size:12.5px;color:var(--deep);margin-top:5px;max-width:36ch}
   footer .fr{text-align:right;font-size:12.5px;color:var(--deep)}
-  footer a:hover{color:var(--text)}
   footer a{transition:color .25s}
+  footer a:hover{color:var(--text)}
 
   @media (prefers-reduced-motion: reduce){
     .m > span{transform:none !important;transition:none !important}
     .panel.on{animation:none}
-    *{scroll-behavior:auto !important}
+    .strip .row.lit{--r:0px !important}
   }
 </style>
 </head>
@@ -258,28 +297,22 @@
 
 <div id="prog"></div>
 
-<!-- icon set: hand-drawn on a 24 grid, 1.7 stroke -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
   <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6l6 6-6 6"/></symbol>
   <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15M6 13.5l6 6 6-6"/></symbol>
-  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M4 20.5h16"/></symbol>
-  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4.5 6.5 10 12l-5.5 5.5M12.5 18h7"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 5.5 3.5 12 9 18.5M15 5.5 20.5 12 15 18.5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
-  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4.5 6.5v-2h15v2M12 4.5v15M8.5 19.5h7"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8 2.5 14h5L5 8Zm14 0-2.5 6h5L19 8Z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7L12 2.8Z"/><path d="M3.5 7 12 11.4 20.5 7M12 21.2V11.4"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M4 5.5v13L19 12 4 5.5Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8 2.5 14h5L5 8Zm14 0-2.5 6h5L19 8Z"/></symbol>
 </svg>
 
-<!-- ── nav ──────────────────────────────────────────────────── -->
 <header class="nav" id="nav"><div class="inner">
   <a class="brand" href="#top">Carl Sans</a>
   <nav>
@@ -294,16 +327,11 @@
   </nav>
 </div></header>
 
-<!-- ── hero ─────────────────────────────────────────────────── -->
 <main id="top">
 <div class="wrap"><div class="inner hero">
-  <div class="eyebrow" data-rv>a typeface by ascy<span class="sep"></span>2027<span class="sep"></span>free</div>
-  <h1 data-rv>
-    <span class="m"><span>a free font</span></span>
-    <span class="m"><span>for your website</span></span>
-  </h1>
+  <h1 data-rv><span class="m"><span>Carl Sans</span></span></h1>
   <div class="sub" data-rv>
-    <span class="m"><span>chunky, rounded, hand-drawn. two weights, 15 kB a file, no licence fee — just credit the maker somewhere.</span></span>
+    <span class="m"><span>A chunky, rounded sans by Ascy. Two weights, one skeleton, drawn from scratch for interfaces and headlines.</span></span>
   </div>
   <div class="acts" data-rv>
     <a class="act primary" href="#install">get the font
@@ -311,20 +339,18 @@
     <a class="act" href="#credit">how to credit
       <svg class="ico"><use href="#i-arrow-r"/></svg></a>
   </div>
-  <div class="facts" data-rv>regular + bold<span class="sep"></span>102 glyphs<span class="sep"></span>woff2 / woff / ttf<span class="sep"></span>credit required</div>
+  <div class="facts" data-rv>regular + bold<span class="sep"></span>101 glyphs<span class="sep"></span>woff2, woff, ttf<span class="sep"></span>credit required</div>
 </div>
 
-<!-- ── marquee strips ───────────────────────────────────────── -->
-<div class="strip" aria-hidden="true">
-  <div class="row" data-mq="1"><div class="seq" data-seq>ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz&nbsp;&nbsp;–&nbsp;&nbsp;</div></div>
+<div class="strips" aria-hidden="true">
+<div class="strip">
+  <div class="row" data-mq="1"><div class="seq" data-seq>ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz&nbsp;&nbsp;*&nbsp;&nbsp;</div></div>
 </div>
-<div class="strip s2" aria-hidden="true">
-  <div class="row" data-mq="-1"><div class="seq" data-seq>0123456789 ! &quot; # $ % &amp; ' ( ) * + , – — ‘ ’ “ ” … : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~&nbsp;&nbsp;–&nbsp;&nbsp;</div></div>
-</div>
+<div class="strip s2">
+  <div class="row" data-mq="-1"><div class="seq" data-seq>0123456789 ! &quot; # $ % &amp; ' ( ) * + , . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~&nbsp;&nbsp;*&nbsp;&nbsp;</div></div>
+</div></div>
 
-<!-- ── 01 try it ────────────────────────────────────────────── -->
 <section id="try"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>01</b> try it</div>
   <h2 data-rv><span class="m"><span>type it, see it</span></span></h2>
   <p class="lead" data-rv><span class="m"><span>click the line, type anything. this is the real font file, not a picture.</span></span></p>
 
@@ -348,16 +374,14 @@
     <div class="pre" id="pre">
       <button data-text="What can I help with?">What can I help with?</button>
       <button data-text="The answer is 9!">The answer is 9!</button>
-      <button data-text="ABCDEFGHIJKLMNOPQRSTUVWXYZ">A–Z</button>
-      <button data-text="0123456789">0–9</button>
+      <button data-text="ABCDEFGHIJKLMNOPQRSTUVWXYZ">A to Z</button>
+      <button data-text="0123456789">0 to 9</button>
       <button data-text="Carl Sans by Ascy">credit line</button>
     </div>
   </div>
 </div></div></section>
 
-<!-- ── 02 specimen ──────────────────────────────────────────── -->
 <section id="specimen"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>02</b> specimen</div>
   <h2 data-rv><span class="m"><span>what it looks like</span></span></h2>
   <p class="lead" data-rv><span class="m"><span>tight in a headline, comfortable in a paragraph. it holds at both ends.</span></span></p>
 
@@ -382,7 +406,7 @@
     </div>
     <div class="cell" data-rv>
       <div class="k">punctuation</div>
-      <div class="punct">! &quot; # $ % &amp; ' ( ) * + , – — ‘ ’ “ ” … : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~</div>
+      <div class="punct">! &quot; # $ % &amp; ' ( ) * + , . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~ ‘ ’ “ ” …</div>
     </div>
     <div class="cell" data-rv>
       <div class="k">in use</div>
@@ -392,19 +416,15 @@
   </div>
 </div></div></section>
 
-<!-- ── 03 glyphs ────────────────────────────────────────────── -->
 <section id="glyphs"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>03</b> character set</div>
-  <h2 data-rv><span class="m"><span>102 glyphs, all here</span></span></h2>
-  <p class="lead" data-rv><span class="m"><span>printable ascii plus dashes, curly quotes and an ellipsis. no accents yet.</span></span></p>
+  <h2 data-rv><span class="m"><span>the character set</span></span></h2>
+  <p class="lead" data-rv><span class="m"><span>printable ascii plus curly quotes and an ellipsis. accented latin is coming next.</span></span></p>
   <div class="glyphs" id="glyphgrid" data-rv></div>
 </div></div></section>
 
-<!-- ── 04 install ───────────────────────────────────────────── -->
 <section id="install"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>04</b> install</div>
   <h2 data-rv><span class="m"><span>drop it in</span></span></h2>
-  <p class="lead" data-rv><span class="m"><span>one line from a cdn, or copy the files across. every path is free.</span></span></p>
+  <p class="lead" data-rv><span class="m"><span>one line from a cdn, or copy the files across. pick whichever fits your stack.</span></span></p>
 
   <div class="tabs" id="tabs" data-rv>
     <button class="on" data-p="p-cdn">cdn</button>
@@ -414,23 +434,23 @@
   </div>
 
   <div class="panel on" id="p-cdn">
-    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><span class="c">&lt;!-- load carl sans from the github cdn --&gt;</span>
-&lt;<span class="t">link</span> <span class="a">rel</span>="stylesheet" <span class="a">href</span>="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css"&gt;
+    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><code data-lang="html">&lt;!-- load carl sans from the github cdn --&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css"&gt;
 
-<span class="c">&lt;!-- use it, and credit it in the footer --&gt;</span>
-&lt;<span class="t">h1</span> <span class="a">style</span>="font-family:'Carl Sans',sans-serif;font-weight:700"&gt;Carl Sans&lt;/<span class="t">h1</span>&gt;</pre></div>
+&lt;!-- use it, and credit it in the footer --&gt;
+&lt;h1 style="font-family:'Carl Sans',sans-serif;font-weight:700"&gt;Carl Sans&lt;/h1&gt;</code></pre></div>
   </div>
 
   <div class="panel" id="p-import">
-    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><span class="c">/* pin a version in production: @main to @v3.0.0 */</span>
+    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><code data-lang="css">/* pin a version in production: @main to @v3.0.0 */
 @import url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css");
 
-h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }</pre></div>
+h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }</code></pre></div>
   </div>
 
   <div class="panel" id="p-self">
-    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre>git clone https://github.com/Ascyfr/carl-sans
-<span class="c"># copy css/carl-sans.css + fonts/ into your project</span>
+    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><code data-lang="css">/* grab the files, then copy css/ and fonts/ into your project */
+git clone https://github.com/Ascyfr/carl-sans
 
 @font-face {
   font-family: "Carl Sans";
@@ -443,11 +463,11 @@ h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }</pre></div>
   src: url("/fonts/CarlSans-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
-}</pre></div>
+}</code></pre></div>
   </div>
 
   <div class="panel" id="p-fw">
-    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><span class="c">// next.js / vite / webpack</span>
+    <div class="snip"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><code data-lang="js">// next.js / vite / webpack
 import localFont from "next/font/local";
 
 const carlSans = localFont({
@@ -458,50 +478,47 @@ const carlSans = localFont({
   display: "swap",
 });
 
-<span class="c">// Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</span></pre></div>
+// Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
   </div>
 
   <div class="files">
-    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/woff2" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>woff2 — 15 kB</a>
-    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/woff" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>woff — 18 kB</a>
-    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/ttf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>ttf — 38 kB</a>
+    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/woff2" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>woff2, 15 kB</a>
+    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/woff" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>woff, 18 kB</a>
+    <a href="https://github.com/Ascyfr/carl-sans/tree/main/fonts/ttf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>ttf, 38 kB</a>
     <a href="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css" target="_blank" rel="noopener"><svg class="ico"><use href="#i-code"/></svg>the css</a>
   </div>
 </div></div></section>
 
-<!-- ── 05 credit ────────────────────────────────────────────── -->
 <section id="credit"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>05</b> the one rule</div>
   <h2 data-rv><span class="m"><span>credit ascy</span></span></h2>
-  <p class="lead" data-rv><span class="m"><span>free for personal and commercial use. you just have to say who made it.</span></span></p>
+  <p class="lead" data-rv><span class="m"><span>personal and commercial use, no fee. you just have to say who made it.</span></span></p>
 
   <div class="credit" data-rv>
-    <div class="cline">Carl Sans by <a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">Ascy</a> — github.com/Ascyfr/carl-sans</div>
-    <div class="snip" style="margin-top:26px"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre>&lt;<span class="t">a</span> <span class="a">href</span>="https://github.com/Ascyfr/carl-sans"&gt;Carl Sans by Ascy&lt;/<span class="t">a</span>&gt;
+    <div class="cline">Carl Sans by <a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">Ascy</a>, github.com/Ascyfr/carl-sans</div>
+    <div class="snip" style="margin-top:28px"><button class="cp" data-copy><svg class="ico"><use href="#i-copy"/></svg><span>copy</span></button><pre><code data-lang="html">&lt;!-- footer, /credits or /about --&gt;
+&lt;a href="https://github.com/Ascyfr/carl-sans"&gt;Carl Sans by Ascy&lt;/a&gt;
 
-<span class="c">/* or in plain text, for CREDITS.md or a game's credits screen */</span>
-Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
+&lt;!-- or plain text, for CREDITS.md or a credits screen --&gt;
+Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
 
     <div class="where">
       <div><div class="k"><svg class="ico"><use href="#i-monitor"/></svg>websites</div>footer, /credits or /about</div>
-      <div><div class="k"><svg class="ico"><use href="#i-cube"/></svg>apps &amp; games</div>credits screen</div>
+      <div><div class="k"><svg class="ico"><use href="#i-cube"/></svg>apps and games</div>credits screen</div>
       <div><div class="k"><svg class="ico"><use href="#i-print"/></svg>print</div>colophon</div>
       <div><div class="k"><svg class="ico"><use href="#i-play"/></svg>video</div>description</div>
     </div>
   </div>
 </div></div></section>
 
-<!-- ── 06 license ───────────────────────────────────────────── -->
 <section id="license"><div class="wrap"><div class="inner">
-  <div class="tag" data-rv><b>06</b> license</div>
   <h2 data-rv><span class="m"><span>what you can do</span></span></h2>
-  <p class="lead" data-rv><span class="m"><span>carl sans attribution license 1.0 — short, plain english, no surprises.</span></span></p>
+  <p class="lead" data-rv><span class="m"><span>carl sans attribution license 1.0. short, plain english, no surprises.</span></span></p>
 
   <div class="lic">
     <div data-rv>
-      <h3><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg>allowed, free forever</h3>
+      <h3><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg>allowed, always</h3>
       <ul>
-        <li><svg class="ico"><use href="#i-arrow-r"/></svg>personal &amp; commercial use</li>
+        <li><svg class="ico"><use href="#i-arrow-r"/></svg>personal and commercial use</li>
         <li><svg class="ico"><use href="#i-arrow-r"/></svg>websites, apps, games, print, video</li>
         <li><svg class="ico"><use href="#i-arrow-r"/></svg>modify, subset, add glyphs</li>
         <li><svg class="ico"><use href="#i-arrow-r"/></svg>redistribute inside your project</li>
@@ -534,11 +551,11 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
 <footer><div class="wrap"><div class="inner">
   <div>
     <div class="brand">Carl Sans</div>
-    <div class="fm">a typeface by Ascy, 2027. this entire page is set in carl sans — the icons are drawn, not typed.</div>
+    <div class="fm">A typeface by Ascy, 2027. This page is set in Carl Sans, and the icons are drawn by hand.</div>
   </div>
   <div class="fr">
     <a href="https://github.com/Ascyfr/carl-sans/blob/main/LICENSE" target="_blank" rel="noopener">license</a><span class="sep"></span><a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">github</a><br>
-    free for personal &amp; commercial use, credit required
+    personal and commercial use, credit required
   </div>
 </div></div></footer>
 
@@ -548,33 +565,36 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  /* ── smooth scrolling (lerp, wheel-driven) ──────────────── */
-  var smooth = !reduced && !("ontouchstart" in window);
+  /* smooth scrolling: lerp toward a target, wheel driven */
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  var smooth = !reduced && fine;
   if (smooth) {
     var target = window.scrollY, current = window.scrollY, raf = null;
     var maxY = function () { return document.documentElement.scrollHeight - window.innerHeight; };
     var tick = function () {
-      current += (target - current) * 0.095;
-      if (Math.abs(target - current) < 0.35) {
+      current += (target - current) * 0.082;
+      if (Math.abs(target - current) < 0.3) {
         current = target; window.scrollTo(0, current); raf = null; return;
       }
       window.scrollTo(0, current);
       raf = requestAnimationFrame(tick);
     };
     window.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || e.defaultPrevented) return;          // keep pinch-zoom
+      if (e.ctrlKey || e.defaultPrevented) return;
       var d = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
       e.preventDefault();
       target = clamp(target + d, 0, maxY());
       if (raf === null) { current = window.scrollY; raf = requestAnimationFrame(tick); }
     }, { passive: false });
     window.addEventListener("scroll", function () {
-      if (raf === null) target = current = window.scrollY;   // keyboard, scrollbar, anchors
+      if (raf === null) target = current = window.scrollY;
     }, { passive: true });
-    window.__sm = { set: function (y) { target = clamp(y, 0, maxY()); if (raf === null) { current = window.scrollY; raf = requestAnimationFrame(tick); } } };
+    window.__sm = { set: function (y) {
+      target = clamp(y, 0, maxY());
+      if (raf === null) { current = window.scrollY; raf = requestAnimationFrame(tick); }
+    } };
   }
 
-  /* ── anchor links ────────────────────────────────────────── */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       var id = a.getAttribute("href");
@@ -588,7 +608,7 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
     });
   });
 
-  /* ── reveals: mask + translate, staggered, no opacity ────── */
+  /* masked reveals */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -601,16 +621,15 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
     io.observe(el);
   });
 
-  /* ── nav state + progress hairline ──────────────────────── */
+  /* nav morph + progress */
   var nav = document.getElementById("nav");
   var prog = document.getElementById("prog");
-  var lastY = window.scrollY, ticking = false;
+  var ticking = false;
   var onScroll = function () {
     var y = window.scrollY;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
-    nav.classList.toggle("solid", y > 12);
-    lastY = y;
+    nav.classList.toggle("scrolled", y > 24);
     ticking = false;
   };
   window.addEventListener("scroll", function () {
@@ -618,56 +637,125 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
   }, { passive: true });
   onScroll();
 
-  /* ── marquee: base drift + scroll velocity ──────────────── */
+  /* marquee: drift + velocity, plus a cursor spotlight on a lit copy */
   (function () {
-    var rows = [].map.call(document.querySelectorAll("[data-mq]"), function (row) {
+    var strips = [].map.call(document.querySelectorAll(".strip"), function (strip) {
+      var row = strip.querySelector(".row");
       var seq = row.querySelector("[data-seq]");
-      var w = 0;
-      // duplicate until the strip is at least 2× viewport wide
-      var clone = function () {
+      var clone = function (parent) {
         var c = seq.cloneNode(true);
-        c.setAttribute("data-seq", "");
-        row.appendChild(c);
-        w = row.scrollWidth / row.children.length;
+        c.removeAttribute("data-seq");
+        parent.appendChild(c);
       };
-      clone(); clone();
-      while (row.scrollWidth < window.innerWidth * 2.4) { clone(); }
-      return { row: row, dir: parseFloat(row.getAttribute("data-mq")), x: 0, w: seq.scrollWidth };
+      clone(row); clone(row);
+      while (row.scrollWidth < window.innerWidth * 2.4) { clone(row); }
+      var lit = row.cloneNode(true);
+      lit.classList.add("lit");
+      lit.setAttribute("aria-hidden", "true");
+      strip.appendChild(lit);
+      return {
+        strip: strip, row: row, lit: lit,
+        dir: parseFloat(row.getAttribute("data-mq")),
+        seqW: seq.scrollWidth,
+        x: 0, px: -1, py: -1, r: 0, rx: 0, ry: 0, tr: 0
+      };
     });
+
+    var wrap = document.querySelector(".strips");
+    if (wrap) {
+      wrap.addEventListener("pointermove", function (e) {
+        strips.forEach(function (s) {
+          var b = s.strip.getBoundingClientRect();
+          s.px = e.clientX - b.left;
+          s.py = clamp(e.clientY - b.top, 0, b.height);
+          s.tr = 210;
+        });
+      });
+      wrap.addEventListener("pointerleave", function () {
+        strips.forEach(function (s) { s.tr = 0; });
+      });
+    }
+
     if (reduced) return;
-    var prev = window.scrollY, vel = 0, t = 0;
+
+    var prev = window.scrollY, vel = 0;
     var loop = function () {
       var y = window.scrollY;
       vel += ((y - prev) - vel) * 0.12;
       prev = y;
-      t += 0.006;
-      rows.forEach(function (r, i) {
-        var base = 0.28 + i * 0.1;
-        r.x -= (base + Math.abs(vel) * 0.22) * r.dir;
-        var width = r.w || 1;
-        if (r.x <= -width) r.x += width;
-        if (r.x >= 0 && r.dir < 0) r.x -= width;
-        r.row.style.transform = "translate3d(" + r.x.toFixed(2) + "px,0,0)";
+
+      strips.forEach(function (s, i) {
+        var base = 0.26 + i * 0.1;
+        s.x -= (base + Math.abs(vel) * 0.22) * s.dir;
+        if (s.x <= -s.seqW) s.x += s.seqW;
+        if (s.x > 0 && s.dir < 0) s.x -= s.seqW;
+        var t = "translate3d(" + s.x.toFixed(2) + "px,0,0)";
+        s.row.style.transform = t;
+        s.lit.style.transform = t;
+
+        /* spotlight: ease position and radius so it blooms in and fades out */
+        s.rx += (s.px - s.rx) * 0.18;
+        s.ry += (s.py - s.ry) * 0.18;
+        s.r += (s.tr - s.r) * 0.11;
+        /* mask coords live in the row's own (translated) space, so undo the drift */
+        s.lit.style.setProperty("--x", (s.rx - s.x).toFixed(1) + "px");
+        s.lit.style.setProperty("--y", s.ry.toFixed(1) + "px");
+        s.lit.style.setProperty("--r", Math.max(0, s.r).toFixed(1) + "px");
       });
       requestAnimationFrame(loop);
     };
     loop();
   })();
 
-  /* ── glyph grid ─────────────────────────────────────────── */
+  /* glyph grid: magnetic hover, no tooltips */
   (function () {
-    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~" +
-                "\u2013\u2014\u2018\u2019\u201C\u201D\u2026";
     var box = document.getElementById("glyphgrid");
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" +
+                "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~" +
+                "\u2018\u2019\u201C\u201D\u2026";
     chars.split("").forEach(function (c) {
       var s = document.createElement("span");
       s.textContent = c;
-      s.title = "U+" + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0");
       box.appendChild(s);
+    });
+    if (reduced) return;
+    /* measure each glyph relative to the grid so the effect survives scrolling */
+    var items = [].map.call(box.children, function (el) { return { el: el, cx: 0, cy: 0 }; });
+    var measure = function () {
+      items.forEach(function (it) {
+        it.cx = it.el.offsetLeft + it.el.offsetWidth / 2;
+        it.cy = it.el.offsetTop + it.el.offsetHeight / 2;
+      });
+    };
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+
+    var REACH = 132;
+    box.addEventListener("pointermove", function (e) {
+      var r = box.getBoundingClientRect();
+      var px = e.clientX - r.left, py = e.clientY - r.top;
+      items.forEach(function (it) {
+        var dx = px - it.cx, dy = py - it.cy;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < REACH) {
+          var t = 1 - d / REACH, push = t * t;
+          it.el.style.transform = "translate(" + (dx * 0.17 * push).toFixed(2) + "px," +
+                                  (-6 * push - dy * 0.06 * push).toFixed(2) + "px) scale(" +
+                                  (1 + 0.44 * push).toFixed(3) + ")";
+          it.el.style.color = "rgb(" + Math.round(155 + 90 * push) + "," +
+                              Math.round(150 + 86 * push) + "," + Math.round(148 + 82 * push) + ")";
+        } else if (it.el.style.transform) {
+          it.el.style.transform = "";
+          it.el.style.color = "";
+        }
+      });
+    });
+    box.addEventListener("pointerleave", function () {
+      items.forEach(function (it) { it.el.style.transform = ""; it.el.style.color = ""; });
     });
   })();
 
-  /* ── tester ─────────────────────────────────────────────── */
+  /* tester */
   (function () {
     var stage = document.getElementById("stage");
     var size = document.getElementById("size");
@@ -692,7 +780,7 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
     apply();
   })();
 
-  /* ── install tabs ───────────────────────────────────────── */
+  /* tabs */
   (function () {
     var tabs = document.getElementById("tabs");
     tabs.querySelectorAll("button").forEach(function (b) {
@@ -705,7 +793,65 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
     });
   })();
 
-  /* ── copy ───────────────────────────────────────────────── */
+  /* code highlighting: one small tokenizer per language, line by line */
+  (function () {
+    var RULES = {
+      html: [
+        [/<!--[\s\S]*?-->/g, "c"],
+        [/<\/?[a-zA-Z][\w-]*/g, "t"],
+        [/\/?>/g, "t"],
+        [/[a-zA-Z-]+(?==)/g, "a"],
+        [/"[^"]*"|'[^']*'/g, "s"]
+      ],
+      css: [
+        [/\/\*[\s\S]*?\*\//g, "c"],
+        [/@[\w-]+/g, "k"],
+        [/[a-z-]+(?=\s*:)/gi, "a"],
+        [/"[^"]*"|'[^']*'/g, "s"],
+        [/\b\d+(?:\.\d+)?(?:px|rem|em|%|s|ms)?\b/g, "n"],
+        [/[{}();:,]/g, "p"]
+      ],
+      js: [
+        [/\/\/[^\n]*/g, "c"],
+        [/\/\*[\s\S]*?\*\//g, "c"],
+        [/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, "s"],
+        [/\b(?:import|from|const|let|var|new|export|default|function|return|await|async|if|else)\b/g, "k"],
+        [/\b\d+\b/g, "n"],
+        [/[{}()[\];,.:]/g, "p"]
+      ]
+    };
+    var esc = function (s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    };
+    var paint = function (line, lang) {
+      var rules = RULES[lang];
+      if (!rules) return esc(line);
+      var re = new RegExp(rules.map(function (r) { return "(" + r[0].source + ")"; }).join("|"), "g");
+      var out = "", last = 0, m;
+      while ((m = re.exec(line)) !== null) {
+        if (m.index > last) out += esc(line.slice(last, m.index));
+        var cls = "";
+        for (var i = 1; i < m.length; i++) {
+          if (m[i] !== undefined) { cls = rules[i - 1][1]; break; }
+        }
+        out += '<span class="h-' + cls + '">' + esc(m[0]) + "</span>";
+        last = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      out += esc(line.slice(last));
+      return out;
+    };
+    document.querySelectorAll("pre code[data-lang]").forEach(function (code) {
+      var lang = code.dataset.lang;
+      var lines = code.textContent.replace(/\t/g, "  ").split("\n");
+      code.innerHTML = lines.map(function (line) {
+        return '<span class="ln">' + (paint(line, lang) || " ") + "</span>";
+      }).join("");
+      code.removeAttribute("data-lang");
+    });
+  })();
+
+  /* copy */
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.parentElement.querySelector("pre").innerText;

@@ -3,77 +3,126 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
-## [3.0.4] — 2027-01-01
+## [3.1.0], 2027-01-01
+
+Header, cursor set, marquee spotlight, code highlighting, and a copy pass.
+
+**Cursor**
+- The site now runs on a custom cursor set, inlined as data URIs with hotspots: dark arrow for
+  default, pointing hand for links and buttons, I-beam in the editable line, precision crosshair
+  over the marquee. The pack's own arrow shipped with an orange "?" help badge baked in, so
+  `tools/make_cursors.py` rebuilds a clean arrow from it (largest dark blob, fresh white outline,
+  faint glow) and exports every state at 48px. Sources are in `assets/cursors/`, the encoded set in
+  `src/cursors.json`.
+
+**Marquee spotlight**
+- Both glyph strips get a lit copy stacked exactly on the white-on-dim originals. A cursor-following
+  radial mask reveals white lettering where the pointer is, easing in with the radius blooming to
+  about 210px and easing back out to nothing when the pointer leaves. The block also fades at both
+  sides via a mask on the wrapper. Hovering either strip lights the whole block.
+- Two bugs found while testing: `mask-composite: intersect` silently drops the reveal on the second
+  strip in Chrome (the edge fade moved to the wrapper so each layer carries one mask), and mask
+  coordinates live in the marquee row's translated space, so the spotlight had to subtract the drift
+  to sit under the pointer.
+
+**Glyph grid**
+- Tooltips removed. Hover is now magnetic: letters within 132px of the pointer push away from it,
+  lift and scale up to 1.44x, and brighten with distance falloff. Distances are measured from layout
+  offsets, not cached rects, so the effect survives scrolling.
+
+**Code blocks**
+- Real syntax highlighting: a small tokenizer per language (html, css, js) colours comments,
+  tags, attributes, properties, strings, keywords, numbers and punctuation, wrapped per line so
+  each line highlights on hover. HTML snippets are entity-escaped in source so the browser does not
+  parse them as markup (that bug had blanked the block).
+
+**Header**
+- Morphs on scroll: 56px tall at the top, settling to 46px with a tighter measure, denser fill,
+  stronger border and smaller brand and links past 24px of scroll, all on the same easing curve.
+
+**Smooth scrolling**
+- No longer disabled when `ontouchstart` exists (that check was silently killing it on touchscreen
+  laptops). Now gated on `(pointer: fine)` instead, with a slightly softer lerp of 0.082.
+
+**Copy**
+- Removed the hero eyebrow line and all numbered section tags.
+- No em dashes and no en dashes anywhere on the page, including the glyph grid. Sentences were
+  rewritten rather than swapped, so the punctuation reads naturally.
+- Dropped the "free font" framing: the page now reads as a released typeface (title "Carl Sans by
+  Ascy", hero heading the name itself), with the licence facts stated plainly.
+- Docs swept for em dashes as well.
+
+## [3.0.4], 2027-01-01
 
 The header is now a floating, rounded bar.
 
 - Fixed, inset from the top (14px) and the side gutters, capped at the 1044px content measure and
-  centred — so it reads as a pill hovering over the page instead of a full-width strip.
+ centred, so it reads as a pill hovering over the page instead of a full-width strip.
 - 999px radius, hairline border, translucent fill with `backdrop-filter: blur(20px) saturate(1.35)`
-  and a soft drop shadow, so content blurs underneath it as you scroll.
+ and a soft drop shadow, so content blurs underneath it as you scroll.
 - Stays visible at all times: the old hide-on-scroll-down behaviour is removed, since a floating bar
-  is meant to keep floating. State now only deepens the background/border once you leave the top.
+ is meant to keep floating. State now only deepens the background/border once you leave the top.
 - GitHub link became a circular hover target inside the bar; nav height 56px desktop / 52px phone,
-  three links kept on small screens.
+ three links kept on small screens.
 - Anchor offset retuned to 92px to clear the floating bar; scroll progress hairline dimmed so it
-  doesn't compete with it.
+ doesn't compete with it.
 
-## [3.0.3] — 2027-01-01
+## [3.0.3], 2027-01-01
 
 Landing page rebuilt as a type-led, container-free layout with real scroll motion.
 
 - **No containers.** Every card, panel, app-window and the hero mockup are gone. Structure comes
-  from whitespace, hairline rules and numbered section tags (01–06) — no boxes anywhere.
+ from whitespace, hairline rules and numbered section tags (01 to 06), no boxes anywhere.
 - **Smooth scrolling.** Dependency-free lerp scrolling (~60 lines): wheel input is damped toward a
-  target scroll position on rAF, while keyboard, scrollbar and anchor jumps stay native and re-sync
-  the target. Disabled on touch devices and under `prefers-reduced-motion`.
+ target scroll position on rAF, while keyboard, scrollbar and anchor jumps stay native and re-sync
+ the target. Disabled on touch devices and under `prefers-reduced-motion`.
 - **Motion that isn't a fade.** Nothing animates opacity. Headings and copy are split into
-  overflow-masked lines that slide up with a staggered `cubic-bezier(.16,1,.3,1)`; the hero and
-  sections reveal on `IntersectionObserver`; two full-bleed glyph marquees drift continuously and
-  speed up with scroll velocity; links wipe an underline from the left; the glyph grid lifts and
-  scales each letter on hover. Plus a scroll progress hairline and a nav that hides on scroll-down
-  and returns on scroll-up.
+ overflow-masked lines that slide up with a staggered `cubic-bezier(.16,1.3,1)`; the hero and
+ sections reveal on `IntersectionObserver`; two full-bleed glyph marquees drift continuously and
+ speed up with scroll velocity; links wipe an underline from the left; the glyph grid lifts and
+ scales each letter on hover. Plus a scroll progress hairline and a nav that hides on scroll-down
+ and returns on scroll-up.
 - **Icon set drawn by hand.** A 13-symbol sprite on a 24px grid with 1.7 stroke (github, arrows,
-  copy, check, x, download, terminal, code, doc, type, scale, monitor, cube, print, play) — no icon
-  font, no CDN, no emoji.
+ copy, check, x, download, terminal, code, doc, type, scale, monitor, cube, print, play), no icon
+ font, no CDN, no emoji.
 - Fixes: duplicate `id` collision that appended the glyph grid into the section element, hero
-  subtitle stuck at `translateY(120%)` by a specificity conflict, marquee sequences running together
-  without a separator, and copy buttons that were unreachable on touch (hover-only reveal).
+ subtitle stuck at `translateY(120%)` by a specificity conflict, marquee sequences running together
+ without a separator, and copy buttons that were unreachable on touch (hover-only reveal).
 - Mobile: three nav links kept at 420px, hand-split headline masks replaced with a single flowing
-  mask so copy can wrap safely, no horizontal overflow at 390px.
+ mask so copy can wrap safely, no horizontal overflow at 390px.
 
-## [3.0.2] — 2027-01-01
+## [3.0.2], 2027-01-01
 
-The site is now set entirely in Carl Sans — no system or monospace fallback anywhere on the page.
+The site is now set entirely in Carl Sans, no system or monospace fallback anywhere on the page.
 
 - `--ui`, `--mono` and `--code` all resolve to Carl Sans; body copy moved to 14.5px / 1.6 to suit a
-  display face, `--code` is a single-line switch if you want monospace code back.
+ display face, `--code` is a single-line switch if you want monospace code back.
 - Glyphs Carl Sans doesn't have yet were removed from the markup instead of being left to fall
-  back: `·` → CSS-drawn dots, `✓ ✕ →` → inline SVG icons, `→` in copy → plain wording.
+ back: `·` → CSS-drawn dots, `✓ ✕ →` → inline SVG icons, `→` in copy → plain wording.
 - `<pre>` needed `font-family: inherit` (browsers force `monospace` on it via the UA stylesheet).
 - Verified in-browser: 0 of 384 elements containing text resolve to a non-Carl family.
 
-## [3.0.1] — 2027-01-01
+## [3.0.1], 2027-01-01
 
-Site rebuild — the landing page now follows the dark, tight-tracked layout of a modern
+Site rebuild, the landing page now follows the dark, tight-tracked layout of a modern
 status-page style UI (near-black canvas, warm off-white text, cream pill buttons, framed
 app-window mockups, hairline cards). CSS is written from scratch for Carl Sans: no third-party
 stylesheet is copied or hot-linked.
 
 - New `index.html`: two-column hero with a "your-site.com" mockup, scroll hint, interactive
-  app-window tester (sidebar + preview pane), specimen cards, glyph grid, four install paths,
-  credit block and licence summary.
+ app-window tester (sidebar + preview pane), specimen cards, glyph grid, four install paths,
+ credit block and licence summary.
 - Fonts still inlined as base64 WOFF2, so the page makes zero network requests and works offline.
 - Layout scale matched to a 1044px measure with 8% side gutters.
 
-## [3.0.0] — 2027-01-01
+## [3.0.0], 2027-01-01
 
 First public release.
 
 **Typeface**
 - Two styles: Regular (400, stroke radius 53) and Bold (700, stroke radius 65).
-- 102 characters: printable ASCII (`U+0020`–`U+007E`), plus en dash, em dash, curly single and
-  double quotes, and ellipsis.
+- 102 characters: printable ASCII (`U+0020` to `U+007E`), plus en dash, em dash, curly single and
+ double quotes, and ellipsis.
 - 1000 upm, cap height 620, x-height 465, ascender 780, descender −240.
 - Glyph shapes are generated from code (`src/build_carl_sans.py`), not traced from a font binary.
 - Redrawn `9` with a normal curved bowl.
@@ -82,22 +131,22 @@ First public release.
 - WOFF2 (~15 kB) and WOFF (~18 kB) added for the web; TTF for desktop/design apps.
 - Ready-made `css/carl-sans.css` with `@font-face` rules, `font-display: swap`, weights 400/700.
 - Font metadata now carries the credit requirement in `name` IDs 0, 9, 11, 13 and 14 inside every
-  file — so the attribution travels with the font itself.
-- `fsType` corrected from **4** (print & preview only — blocked free web embedding) to **0**
-  (installable), matching the licence promise.
+ file, so the attribution travels with the font itself.
+- `fsType` corrected from **4** (print & preview only, blocked free web embedding) to **0**
+ (installable), matching the licence promise.
 - `head.created`/`head.modified` fixed (the internal files shipped a 1904-epoch timestamp);
-  `head.fontRevision` set to 3.0; vendor ID `ASCY`.
+ `head.fontRevision` set to 3.0; vendor ID `ASCY`.
 - Interactive specimen / landing page (`index.html`) with embedded fonts, plus a printable
-  specimen sheet.
+ specimen sheet.
 
 **Legal**
 - Released under the **Carl Sans Attribution License 1.0**: free for personal and commercial use,
-  modification, embedding and redistribution; **credit to Ascy required**; reselling the font
-  files themselves not permitted.
+ modification, embedding and redistribution; **credit to Ascy required**; reselling the font
+ files themselves not permitted.
 
 ## Unreleased / planned
 
-- Latin-1 accents (À–ÿ), `·`, `€`, `£`, `©`, `®`, `™`
+- Latin-1 accents (À to ÿ), `·`, `€`, `£`, `©`, `®`, `™`
 - Kerning (`GPOS`/`kern`), ligatures
 - Medium (500) / Black (900) weights, italic, variable `wght`
 - `SS01` alternates (flat-topped `9`, chunky `a`)

@@ -4,6 +4,7 @@ network requests (offline, file://, and the GitHub Pages landing page).
 Run from the repo root:  python3 tools/make_demo.py
 """
 import base64
+import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,15 @@ tpl = open(os.path.join(ROOT, "tools", "template_index.html"), encoding="utf-8")
 out = (tpl
        .replace("__REG_WOFF2__", b64(os.path.join(ROOT, "fonts", "woff2", "CarlSans-Regular.woff2")))
        .replace("__BOLD_WOFF2__", b64(os.path.join(ROOT, "fonts", "woff2", "CarlSans-Bold.woff2"))))
+
+# cursor images are generated once by tools/make_cursors.py and inlined here so the
+# page stays a single self-contained file (works offline and in the preview iframe)
+CURSORS = json.load(open(os.path.join(ROOT, "src", "cursors.json"), encoding="utf-8"))
+out = (out
+       .replace("__CUR_ARROW__", CURSORS["arrow"][0])
+       .replace("__CUR_LINK__", CURSORS["link"][0])
+       .replace("__CUR_TEXT__", CURSORS["text"][0])
+       .replace("__CUR_PRECISION__", CURSORS["precision"][0]))
 
 dest = os.path.join(ROOT, "index.html")
 with open(dest, "w", encoding="utf-8") as fh:

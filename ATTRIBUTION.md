@@ -19,14 +19,14 @@ With a badge, for a README:
 ## Plain text (CREDITS.md, game credits, app licenses dialog)
 
 ```
-Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans
+Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans
 Licensed under the Carl Sans Attribution License 1.0 (free, credit required).
 ```
 
 ## Markdown
 
 ```md
-Typeface: [Carl Sans](https://github.com/Ascyfr/carl-sans) by Ascy — free to use, credit required.
+Typeface: [Carl Sans](https://github.com/Ascyfr/carl-sans) by Ascy, free to use, credit required.
 ```
 
 ## In print / packaging / video
@@ -38,7 +38,7 @@ Put it in the colophon, the credits crawl, or the video description.
 ## In a CSS comment (nice to have)
 
 ```css
-/* Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans — free to use, credit required */
+/* Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans, free to use, credit required */
 ```
 
 ---
@@ -55,7 +55,7 @@ Put it in the colophon, the credits crawl, or the video description.
 | A video | Description or end credits |
 | An open-source repo | `README.md` or `CREDITS.md` |
 
-The credit needs to be **visible to an end user** — not just a comment buried in source code, and
+The credit needs to be **visible to an end user**, not just a comment buried in source code, and
 not only in the `name` table of the font file (those notices must stay too, but they're not a
 substitute for the user-facing credit).
 
