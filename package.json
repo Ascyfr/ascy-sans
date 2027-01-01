@@ -1,0 +1,39 @@
+{
+  "name": "carl-sans",
+  "version": "3.0.0",
+  "description": "Carl Sans — a chunky, rounded, hand-drawn sans by Ascy. Free for personal and commercial use; credit required.",
+  "keywords": [
+    "font",
+    "typeface",
+    "webfont",
+    "woff2",
+    "carl-sans",
+    "display",
+    "rounded",
+    "hand-drawn"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Ascy",
+    "url": "https://github.com/Ascyfr"
+  },
+  "homepage": "https://github.com/Ascyfr/carl-sans",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ascyfr/carl-sans.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ascyfr/carl-sans/issues"
+  },
+  "style": "css/carl-sans.css",
+  "files": [
+    "css/",
+    "fonts/",
+    "LICENSE",
+    "ATTRIBUTION.md",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

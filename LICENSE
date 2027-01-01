@@ -1,0 +1,81 @@
+# Carl Sans Attribution License 1.0 (CSAL-1.0)
+
+**Copyright © 2027 Ascy** — <https://github.com/Ascyfr> · <https://github.com/Ascyfr/carl-sans>
+
+Carl Sans is **free** — no payment, no royalties, no permission email needed. The one thing
+you must do is **credit Ascy as the creator of Carl Sans**. That's the whole deal.
+
+---
+
+## 1. You may (free of charge, forever)
+
+- **Use** Carl Sans in anything: personal or commercial, unlimited projects, unlimited
+  traffic, unlimited seats.
+- **Embed** it on websites and web apps (`@font-face`, `woff2`/`woff`/`ttf`), in desktop and
+  mobile apps, games, e-books, PDFs, videos, print, logos, packaging, merchandise, social
+  posts, and SaaS products.
+- **Modify** it: change glyphs, add characters, make new weights, subset it, convert it,
+  rename it for private and derivative use.
+- **Redistribute** it inside your own products/templates/repos, as long as the notices below
+  travel with it.
+- **Use it commercially** and sell products that use it (a game, a poster, a theme, a site).
+  Merch and logos made with Carl Sans are yours.
+
+## 2. You must (the condition)
+
+1. **Credit Ascy visibly** wherever Carl Sans is used. In the credits, footer, about page,
+   colophon, license screen, or `CREDITS.md` of the product, include the following line (or
+   something that clearly says the same thing):
+
+   > Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans
+
+   On a **website or web app**, put it somewhere a human can find it (footer, `/credits`,
+   `/about`, or the page's license notices). On **print/packaging**, put it in the credits
+   or the legal/colophon text. In **apps/games**, put it in the credits screen or the licenses
+   dialogue. In **videos**, put it in the description or end credits.
+2. **Keep the notices.** Don't strip the copyright, license, or author metadata from the font
+   files (`name` table IDs 0/9/11/13/14), and keep this `LICENSE` file and the credit line
+   with any copy of the font you redistribute.
+3. **Mark modifications.** If you change the font files, say so (e.g. "modified from Carl Sans
+   by Ascy") so nobody blames Ascy for your edits.
+
+## 3. You may not
+
+- **Resell the font files themselves** (raw `.ttf`/`.woff`/`.woff2` or a bundle whose value is
+  the font), or charge for access to the font files. Products made *with* the font are fine —
+  selling the font *itself* is not.
+- **Claim authorship.** Don't say you made Carl Sans, don't re-register the name, don't
+  remove the credit, and don't present the derivative as "by you" without noting the original.
+- **Remove or hide the credit to avoid attribution** (e.g. obfuscating metadata to bypass §2).
+- **Pass off modified versions as the official Carl Sans release.** Use a different name for
+  heavily modified versions to avoid confusion with Ascy's releases.
+
+## 4. No warranty
+
+Carl Sans is provided **"as is", without warranty of any kind**, express or implied, including
+but not limited to the warranties of merchantability, fitness for a particular purpose and
+non-infringement. In no event shall Ascy be liable for any claim, damages or other liability,
+whether in an action of contract, tort or otherwise, arising from, out of or in connection with
+Carl Sans or the use or other dealings in Carl Sans.
+
+## 5. Term & termination
+
+Your rights under this license last as long as you follow §2. If you break the credit
+requirement, your license ends and you must stop using Carl Sans until you comply —
+once you restore the credit, your rights come back automatically. No fees, no penalties.
+
+## 6. Trade name
+
+"Carl Sans" identifies this typeface. You may use the name to refer to the font (including
+nominative uses like "Carl Sans by Ascy"), but this license does not grant trademark rights to
+the name for the branding of your own products.
+
+---
+
+### In one line
+
+**Use it for literally anything, free — just say "Carl Sans by Ascy" somewhere visible.**
+
+Not a lawyer's license? It is written to be read. For maximal interop, CC BY 4.0 is
+functionally equivalent (attribution required, everything else permitted), and Ascy also
+offers Carl Sans under **SIL OFL 1.1 on request** if your project needs it — open an issue.

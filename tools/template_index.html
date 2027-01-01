@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carl Sans — free rounded sans by Ascy</title>
+<meta name="description" content="Carl Sans: a chunky, rounded, hand-drawn sans by Ascy. Free for personal and commercial use — credit required.">
+<style>
+  @font-face{font-family:"Carl Sans";src:url(data:font/woff2;base64,__REG_WOFF2__) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Carl Sans";src:url(data:font/woff2;base64,__BOLD_WOFF2__) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  :root{
+    --ink:#111113; --muted:#6f6f78; --line:#e7e7ec; --tint:#f6f6f8; --paper:#fff;
+    --accent:#e2122d; --accent-soft:#fdecef;
+    --carl:"Carl Sans","Trebuchet MS",system-ui,-apple-system,sans-serif;
+    --ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);
+       -webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .carl{font-family:var(--carl)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
+      backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+  nav .brand{font-family:var(--carl);font-weight:700;font-size:23px;text-decoration:none;letter-spacing:-.01em}
+  nav .links{display:flex;gap:20px;margin-left:auto;align-items:center}
+  nav .links a{font-size:14px;color:var(--muted);text-decoration:none}
+  nav .links a:hover{color:var(--ink)}
+  nav .gh{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
+          padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none}
+  @media(max-width:720px){nav .links a:not(.gh){display:none}}
+
+  /* hero */
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .pill{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;
+        background:var(--tint);color:var(--muted);border:1px solid var(--line)}
+  .pill.hot{background:var(--accent-soft);color:var(--accent);border-color:#f8cdd5}
+  h1{font-family:var(--carl);font-weight:700;font-size:clamp(56px,11vw,132px);line-height:.92;
+     margin:0 0 18px;letter-spacing:-.02em}
+  .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;
+       font-weight:650;font-size:14.5px;text-decoration:none;border:1px solid var(--line);
+       background:#fff;transition:.15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.primary:hover{background:#c60f27}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--carl);font-weight:700;font-size:clamp(30px,4.4vw,44px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15.5px;margin:0 0 32px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--accent);margin:0 0 10px}
+
+  /* tester */
+  .tester{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--tint)}
+  .tester .head{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;
+                border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tester .head label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .tester input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{border:0;background:#fff;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:#fff}
+  #stage{padding:34px 26px;min-height:190px;font-family:var(--carl);font-size:64px;line-height:1.15;
+         outline:none;white-space:pre-wrap;word-break:break-word}
+  #stage:empty:before{content:"Type here…";color:#b9b9c2}
+
+  /* specimen blocks */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .block{border:1px solid var(--line);border-radius:18px;padding:22px}
+  .block h3{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+  .big{font-family:var(--carl);font-size:clamp(26px,4.6vw,40px);line-height:1.2}
+  .huge{font-family:var(--carl);font-weight:700;font-size:clamp(34px,6.4vw,58px);line-height:1.06;letter-spacing:-.01em}
+  .glyphs{display:flex;flex-wrap:wrap;gap:6px}
+  .glyphs span{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);
+               border-radius:10px;font-family:var(--carl);font-size:22px;background:#fff}
+  .glyphs span:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* code */
+  .code{position:relative;background:#111113;color:#f2f2f4;border-radius:14px;padding:18px 18px 16px;
+        font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto}
+  .code pre{margin:0;white-space:pre}
+  .code .c{color:#8b8b96}
+  .code .t{color:#ff8fa1}
+  .code .a{color:#9ad8a0}
+  .copy{position:absolute;top:10px;right:10px;background:#2a2a30;color:#d7d7dd;border:0;
+        border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--ui)}
+  .copy:hover{background:#3a3a44}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
+               font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}
+  .panel.on{display:block}
+
+  /* license cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h4{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+  .card li{margin:4px 0}
+  .yes h4{color:#14803c}
+  .no h4{color:var(--accent)}
+  .must{border-color:#f8cdd5;background:var(--accent-soft)}
+
+  /* credit */
+  .creditbox{border:2px solid var(--ink);border-radius:18px;padding:24px;background:#fff}
+  .creditline{font-family:var(--carl);font-size:22px;font-weight:700}
+  .creditline a{color:inherit;text-decoration:none;border-bottom:2px solid var(--accent)}
+
+  footer{padding:48px 0 72px;color:var(--muted);font-size:14px}
+  footer .brand{font-family:var(--carl);font-weight:700;font-size:20px;color:var(--ink)}
+  .dot{color:var(--accent)}
+  .row{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">Carl Sans</a>
+  <div class="links">
+    <a href="#specimen">Specimen</a>
+    <a href="#install">Install</a>
+    <a href="#credit">Credit</a>
+    <a href="#license">License</a>
+    <a class="gh" href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      Star on GitHub
+    </a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="pills">
+    <span class="pill hot">Free · credit required</span>
+    <span class="pill">Regular + Bold</span>
+    <span class="pill">102 characters</span>
+    <span class="pill">~15 KB per weight (woff2)</span>
+    <span class="pill">Installable embedding (fsType 0)</span>
+  </div>
+  <h1>Carl Sans</h1>
+  <p class="lede">A chunky, rounded, hand-drawn sans by <strong>Ascy</strong>. Built to be dropped
+  straight into a website: two weights, tiny files, no license fee, no signup — just
+  credit the maker and you're good.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Get the font</a>
+    <a class="btn" href="#credit">How to credit</a>
+    <a class="btn" href="https://github.com/Ascyfr/carl-sans/blob/main/LICENSE" target="_blank" rel="noopener">Read the license</a>
+  </div>
+</div></header>
+
+<section id="tester"><div class="wrap">
+  <p class="eyebrow">Try it</p>
+  <h2>It's editable. Go wild.</h2>
+  <p class="sub">Click the text, type anything, drag the slider.</p>
+  <div class="tester">
+    <div class="head">
+      <label for="size">Size</label>
+      <input id="size" type="range" min="18" max="150" value="64">
+      <span id="sizeval" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:46px;text-align:right">64px</span>
+      <div class="seg">
+        <button data-w="400" class="on">Regular</button>
+        <button data-w="700">Bold</button>
+      </div>
+    </div>
+    <div id="stage" contenteditable="true" spellcheck="false" style="font-weight:400">What can I help with?</div>
+  </div>
+</div></section>
+
+<section id="specimen"><div class="wrap">
+  <p class="eyebrow">Specimen</p>
+  <h2>What it looks like</h2>
+  <p class="sub">Tight display sizes, or comfortable body copy. It holds up at both.</p>
+
+  <div class="grid2">
+    <div class="block">
+      <h3>Bold · display</h3>
+      <div class="huge">The answer is 9!</div>
+      <div class="huge" style="color:var(--accent);margin-top:10px">Continue</div>
+    </div>
+    <div class="block">
+      <h3>Regular · text</h3>
+      <div class="big">The quick brown fox jumps over the lazy dog, then asks why <span style="font-weight:700">6/2(1+2)</span> is still being argued about.</div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:28px">
+    <h3>Numerals &amp; punctuation</h3>
+    <div class="huge" style="font-weight:400">0123456789</div>
+    <div class="big" style="margin-top:10px;color:var(--muted)">! " # $ % &amp; ' ( ) * + , - . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~ – — ‘ ’ “ ” …</div>
+  </div>
+
+  <div class="block" style="margin-top:28px">
+    <h3>Character set (102 glyphs)</h3>
+    <div class="glyphs" id="glyphgrid"></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <p class="eyebrow">Install</p>
+  <h2>Four ways in</h2>
+  <p class="sub">Every path below is free. Pick whichever fits your stack.</p>
+
+  <div class="tabs" data-tabs="install">
+    <button class="on" data-p="p-cdn">CDN (jsDelivr)</button>
+    <button data-p="p-import">CSS @import</button>
+    <button data-p="p-self">Self-host</button>
+    <button data-p="p-npm">npm / bundler</button>
+  </div>
+
+  <div class="panel on" id="p-cdn">
+    <div class="code"><button class="copy">Copy</button><pre><span class="c">&lt;!-- 1. load Carl Sans from the GitHub CDN, no download needed --&gt;</span>
+&lt;<span class="t">link</span> <span class="a">rel</span>="stylesheet"
+      <span class="a">href</span>="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css"&gt;
+
+<span class="c">&lt;!-- 2. use it --&gt;</span>
+&lt;<span class="t">h1</span> <span class="a">style</span>="font-family:'Carl Sans',sans-serif;font-weight:700"&gt;
+  Carl Sans
+&lt;/<span class="t">h1</span>&gt;</pre></div>
+  </div>
+
+  <div class="panel" id="p-import">
+    <div class="code"><button class="copy">Copy</button><pre><span class="c">/* pin a version (recommended) or use @main for latest */</span>
+@import url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css");
+
+h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }</pre></div>
+  </div>
+
+  <div class="panel" id="p-self">
+    <div class="code"><button class="copy">Copy</button><pre><span class="c"># grab the files</span>
+git clone https://github.com/Ascyfr/carl-sans
+<span class="c"># copy css/carl-sans.css + fonts/ into your project, then:</span>
+
+<span class="c">/* your own stylesheet — no CDN, no tracking, works offline */</span>
+@font-face {
+  font-family: "Carl Sans";
+  src: url("/fonts/CarlSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Carl Sans";
+  src: url("/fonts/CarlSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}</pre></div>
+  </div>
+
+  <div class="panel" id="p-npm">
+    <div class="code"><button class="copy">Copy</button><pre><span class="c">// Next.js / Vite / Webpack — local font loader</span>
+import localFont from "next/font/local";
+
+const carlSans = localFont({
+  src: [
+    { path: "./fonts/CarlSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/CarlSans-Bold.woff2",    weight: "700", style: "normal" },
+  ],
+  display: "swap",
+});
+
+<span class="c">// Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</span></pre></div>
+  </div>
+</div></section>
+
+<section id="credit"><div class="wrap">
+  <p class="eyebrow">The one rule</p>
+  <h2>Credit Ascy</h2>
+  <p class="sub">Carl Sans is free for personal and commercial use. The only condition is that you
+  credit Ascy as the creator — put one of these somewhere a human can see it.</p>
+
+  <div class="creditbox">
+    <div class="creditline">Carl Sans by Ascy — <a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">github.com/Ascyfr/carl-sans</a></div>
+    <div style="margin-top:18px" class="code"><button class="copy">Copy</button><pre><span class="c">&lt;!-- paste in your footer / about page / credits file --&gt;</span>
+&lt;<span class="t">a</span> <span class="a">href</span>="https://github.com/Ascyfr/carl-sans"&gt;Carl Sans by Ascy&lt;/<span class="t">a</span>&gt;
+
+<span class="c">/* plain text, for CREDITS.md or a game's credits screen */</span>
+Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
+  </div>
+
+  <div class="cards" style="margin-top:20px">
+    <div class="card must">
+      <h4>Where it goes</h4>
+      <ul>
+        <li><strong>Websites:</strong> footer, /credits or /about</li>
+        <li><strong>Apps &amp; games:</strong> credits screen / licenses dialog</li>
+        <li><strong>Print:</strong> colophon or credits line</li>
+        <li><strong>Video:</strong> description or end credits</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Badge (optional)</h4>
+      <ul>
+        <li><a href="https://github.com/Ascyfr/carl-sans/blob/main/assets/badge.svg" target="_blank" rel="noopener">Carl Sans badge</a></li>
+        <li>Drop it in your README next to the credit line</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="license"><div class="wrap">
+  <p class="eyebrow">License</p>
+  <h2>Carl Sans Attribution License 1.0</h2>
+  <p class="sub">Free to use in anything. Credit required. Don't resell the font files.</p>
+  <div class="cards">
+    <div class="card yes">
+      <h4>✓ Allowed, free forever</h4>
+      <ul>
+        <li>Personal &amp; commercial use</li>
+        <li>Websites, apps, games, print, video</li>
+        <li>Modify, subset, add glyphs</li>
+        <li>Redistribute inside your own project</li>
+        <li>Sell products made with it</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h4>✕ Not allowed</h4>
+      <ul>
+        <li>Selling the font files themselves</li>
+        <li>Claiming you designed it</li>
+        <li>Stripping the credit/metadata</li>
+        <li>Passing modified versions off as official</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>→ Required</h4>
+      <ul>
+        <li>Visible credit: <strong>Carl Sans by Ascy</strong></li>
+        <li>Link to the repo where possible</li>
+        <li>Keep this license with redistributed files</li>
+        <li>Note changes if you modify it</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:22px;color:var(--muted);font-size:14px">
+    No warranty of any kind. Need plain SIL OFL 1.1 for your project instead? Just ask in an issue.
+  </p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="row">
+    <div>
+      <div class="brand">Carl Sans</div>
+      <div style="margin-top:4px">A typeface by <strong>Ascy</strong> <span class="dot">·</span> 2027 <span class="dot">·</span>
+        <a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">github.com/Ascyfr/carl-sans</a></div>
+    </div>
+    <div style="font-size:13px">
+      <span class="dot">·</span> Free for personal &amp; commercial use<br>
+      <span class="dot">·</span> Credit required — see <a href="https://github.com/Ascyfr/carl-sans/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
+    </div>
+  </div>
+</div></footer>
+
+<script>
+  // glyph grid
+  (function () {
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+    var grid = document.getElementById("glyphgrid");
+    chars.split("").forEach(function (c) {
+      var s = document.createElement("span");
+      s.textContent = c;
+      s.title = "U+" + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0");
+      grid.appendChild(s);
+    });
+  })();
+
+  // tester controls
+  (function () {
+    var stage = document.getElementById("stage");
+    var size = document.getElementById("size");
+    var sizeval = document.getElementById("sizeval");
+    size.addEventListener("input", function () {
+      stage.style.fontSize = size.value + "px";
+      sizeval.textContent = size.value + "px";
+    });
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        stage.style.fontWeight = b.dataset.w;
+      });
+    });
+  })();
+
+  // tabs
+  document.querySelectorAll("[data-tabs]").forEach(function (bar) {
+    bar.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bar.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        bar.parentElement.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
+        document.getElementById(b.dataset.p).classList.add("on");
+      });
+    });
+  });
+
+  // copy buttons
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      navigator.clipboard.writeText(pre.innerText).then(function () {
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
