@@ -28,16 +28,21 @@
     --ink:#1a1516;
     --pink:#c25a7c;
     --green:#23a55a;
+    /* Everything on this page is set in Carl Sans — the UI chrome included.
+       Fallbacks only ever catch glyphs Carl Sans doesn't have yet (none used here).
+       Want code blocks back in a monospace? change --code to: ui-monospace,Consolas,monospace */
     --carl:"Carl Sans","Trebuchet MS",system-ui,sans-serif;
-    --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-    --mono:ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+    --ui:"Carl Sans","Trebuchet MS",system-ui,-apple-system,sans-serif;
+    --mono:"Carl Sans","Trebuchet MS",ui-monospace,Consolas,monospace;
+    --code:var(--mono);
     --side:clamp(18px,8%,150px);
     --r:14px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);
-       font-size:14px;line-height:1.56;-webkit-font-smoothing:antialiased}
+       font-size:14.5px;line-height:1.6;letter-spacing:-.005em;
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:inherit;text-decoration:none}
   ::selection{background:#f5ece4;color:#1a1516}
   .shell{padding:0 var(--side)}
@@ -68,7 +73,10 @@
   .madeby b{color:var(--text);font-weight:600}
   .ava{width:20px;height:20px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);
        display:inline-grid;place-items:center;font-family:var(--carl);font-size:11px;font-weight:700;color:var(--text)}
-  .dot{color:var(--deep)}
+  .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--deep);
+       vertical-align:middle;margin:0 2px;flex:none}
+  /* inside tracked, uppercase micro-labels a bare dot reads as a hyphen — give it room */
+  .meta .dot,.card .meta .dot{width:3.5px;height:3.5px;margin:0 7px;position:relative;top:-1px}
   h1{font-family:var(--carl);font-weight:700;font-size:clamp(42px,5.7vw,74px);line-height:.96;
      letter-spacing:-.035em;margin:0 0 18px}
   .lede{font-size:15.5px;color:var(--text);margin:0 0 8px}
@@ -202,8 +210,8 @@
   .panel{display:none}
   .panel.on{display:block}
   .code{position:relative;background:#0b0b0c;border:1px solid var(--line-3);border-radius:12px;
-        padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.8;overflow-x:auto;color:var(--soft)}
-  .code pre{margin:0;white-space:pre}
+        padding:16px;font-family:var(--code);font-size:12.5px;line-height:1.8;overflow-x:auto;color:var(--soft)}
+  .code pre{margin:0;white-space:pre;letter-spacing:0;font-family:inherit} /* <pre> defaults to monospace in the UA sheet */
   .code .c{color:#6a6a70}
   .code .t{color:#e9c9d2}
   .code .a{color:#a8c9a0}
@@ -252,7 +260,7 @@
 <header class="hero"><div class="shell"><div class="inner">
   <div>
     <div class="madeby">
-      <i class="ava" style="font-style:normal">A</i> made by <b>ascy</b> <span class="dot">·</span> free for everyone
+      <i class="ava" style="font-style:normal">A</i> made by <b>ascy</b> <span class="dot"></span> free for everyone
     </div>
     <h1>a free font<br>for your website</h1>
     <p class="lede">Carl Sans is a chunky, rounded display font.</p>
@@ -263,7 +271,7 @@
         get the font
       </a>
       <a class="btn ghost" href="#credit">how to credit</a>
-      <span class="proof"><b>102</b> glyphs · <b>2</b> weights</span>
+      <span class="proof"><b>102</b> glyphs<span class="dot"></span><b>2</b> weights</span>
     </div>
   </div>
 
@@ -355,7 +363,7 @@
       </div>
       <a class="btn cream" href="https://github.com/Ascyfr/carl-sans/tree/main/fonts" target="_blank" rel="noopener">download files</a>
       <a class="btn ghost" href="https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css" target="_blank" rel="noopener">view the css</a>
-      <div class="note">regular + bold · fsType 0<br>free, credit required</div>
+      <div class="note">regular + bold<span class="dot"></span>fsType 0<br>free, credit required</div>
     </div>
   </div>
 </div></div></section>
@@ -369,12 +377,12 @@
 
   <div class="grid g2">
     <div class="card">
-      <div class="meta">bold · display</div>
+      <div class="meta">bold<span class="dot"></span>display</div>
       <div class="spec s-big">The answer is 9!</div>
       <div class="spec s-big" style="color:var(--cream);margin-top:6px">Continue</div>
     </div>
     <div class="card">
-      <div class="meta">regular · text</div>
+      <div class="meta">regular<span class="dot"></span>text</div>
       <div class="spec s-small">The quick brown fox jumps over the lazy dog, then asks why 6/2(1+2) is still being argued about in 2027.</div>
       <div class="spec s-mid" style="margin-top:12px;color:var(--dim)">Sphinx of black quartz, judge my vow.</div>
     </div>
@@ -397,7 +405,7 @@
   </div>
 
   <div class="card" style="margin-top:14px">
-    <div class="meta">character set · 102 glyphs, hover one</div>
+    <div class="meta">character set<span class="dot"></span>102 glyphs, hover one</div>
     <div class="glyphs" id="glyphgrid"></div>
   </div>
 </div></div></section>
@@ -425,7 +433,7 @@
   </div>
 
   <div class="panel" id="p-import">
-    <div class="code"><button class="copy">copy</button><pre><span class="c">/* pin a version in production: @main → @v3.0.0 */</span>
+    <div class="code"><button class="copy">copy</button><pre><span class="c">/* pin a version in production: @main to @v3.0.0 */</span>
 @import url("https://cdn.jsdelivr.net/gh/Ascyfr/carl-sans@main/css/carl-sans.css");
 
 h1 { font-family: "Carl Sans", sans-serif; font-weight: 700; }</pre></div>
@@ -483,10 +491,10 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
     </div>
     <div class="badge">
       <span class="c" style="color:#6a6a70">// where it goes</span><br>
-      websites → footer or /credits<br>
-      apps &amp; games → credits screen<br>
-      print → colophon<br>
-      video → description<br>
+      websites: footer or /credits<br>
+      apps &amp; games: credits screen<br>
+      print: colophon<br>
+      video: description<br>
       <br>
       <span class="c" style="color:#6a6a70">// optional badge</span><br>
       <a href="https://github.com/Ascyfr/carl-sans/blob/main/assets/badge.svg" target="_blank" rel="noopener" class="hl">assets/badge.svg</a>
@@ -503,7 +511,7 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
 
   <div class="grid g3">
     <div class="card">
-      <h3><span style="color:var(--green)">✓</span> allowed, free forever</h3>
+      <h3><span style="color:var(--green);display:inline-flex"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.6 6.2 12.3 13.5 4"/></svg></span> allowed, free forever</h3>
       <ul>
         <li>personal &amp; commercial use</li>
         <li>websites, apps, games, print, video</li>
@@ -513,7 +521,7 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
       </ul>
     </div>
     <div class="card">
-      <h3><span style="color:var(--pink)">✕</span> not allowed</h3>
+      <h3><span style="color:var(--pink);display:inline-flex"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8"/></svg></span> not allowed</h3>
       <ul>
         <li>selling the font files themselves</li>
         <li>claiming you designed it</li>
@@ -522,7 +530,7 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
       </ul>
     </div>
     <div class="card">
-      <h3><span style="color:var(--cream)">→</span> required</h3>
+      <h3><span style="color:var(--cream);display:inline-flex"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></span> required</h3>
       <ul>
         <li>visible credit: Carl Sans by Ascy</li>
         <li>link back where you can</li>
@@ -539,10 +547,11 @@ Carl Sans by Ascy — https://github.com/Ascyfr/carl-sans</pre></div>
 <footer><div class="shell"><div class="inner">
   <div>
     <div class="brand carl">Carl Sans</div>
-    <div class="fmeta">a typeface by <span class="hl">Ascy</span> · 2027 ·
+    <div class="fmeta">a typeface by <span class="hl">Ascy</span><span class="dot"></span>2027<span class="dot"></span>
       <a href="https://github.com/Ascyfr/carl-sans" target="_blank" rel="noopener">github.com/Ascyfr/carl-sans</a></div>
   </div>
   <div class="fr">
+    this entire page is set in carl sans<br>
     free for personal &amp; commercial use<br>
     credit required — <a href="https://github.com/Ascyfr/carl-sans/blob/main/LICENSE" target="_blank" rel="noopener">read the license</a>
   </div>

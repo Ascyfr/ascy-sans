@@ -3,6 +3,17 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.0.2] — 2027-01-01
+
+The site is now set entirely in Carl Sans — no system or monospace fallback anywhere on the page.
+
+- `--ui`, `--mono` and `--code` all resolve to Carl Sans; body copy moved to 14.5px / 1.6 to suit a
+  display face, `--code` is a single-line switch if you want monospace code back.
+- Glyphs Carl Sans doesn't have yet were removed from the markup instead of being left to fall
+  back: `·` → CSS-drawn dots, `✓ ✕ →` → inline SVG icons, `→` in copy → plain wording.
+- `<pre>` needed `font-family: inherit` (browsers force `monospace` on it via the UA stylesheet).
+- Verified in-browser: 0 of 384 elements containing text resolve to a non-Carl family.
+
 ## [3.0.1] — 2027-01-01
 
 Site rebuild — the landing page now follows the dark, tight-tracked layout of a modern
