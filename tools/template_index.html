@@ -27,11 +27,13 @@
     --side:clamp(20px,7vw,120px);
     --ease:cubic-bezier(.16,1,.3,1);
 
-    /* cursor set, hotspots included */
-    --cur:url("__CUR_ARROW__") 5 2;
-    --cur-link:url("__CUR_LINK__") 18 6;
-    --cur-text:url("__CUR_TEXT__") 23 24;
-    --cur-zoom:url("__CUR_PRECISION__") 23 23;
+    /* cursor set: native 32px frames, hotspots included */
+    --cur:url("__CUR_ARROW__") 10 7;
+    --cur-link:url("__CUR_LINK__") 12 6;
+    --cur-text:url("__CUR_TEXT__") 15 15;
+    --cur-cross:url("__CUR_CROSS__") 15 15;
+    --cur-resize:url("__CUR_RESIZE__") 15 15;
+    --cur-grab:url("__CUR_GRAB__") 15 15;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -43,7 +45,9 @@
   a,button,summary,label,[role="button"],[data-p],.cp,.pre button,.wsel button,.tabs button,
   .files a,.ico-link,.brand{cursor:var(--cur-link),pointer}
   .stage,.stage *{cursor:var(--cur-text),text}
-  .strip,.strip *{cursor:var(--cur-zoom),crosshair}
+  .strip,.strip *{cursor:var(--cur-cross),crosshair}
+  .rng,.rng::-webkit-slider-thumb{cursor:var(--cur-resize),ew-resize}
+  .rng:active,.rng:active::-webkit-slider-thumb{cursor:var(--cur-grab),grabbing}
   ::selection{background:var(--cream);color:#1a1516}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;padding:0}
@@ -286,11 +290,6 @@
   footer a{transition:color .25s}
   footer a:hover{color:var(--text)}
 
-  @media (prefers-reduced-motion: reduce){
-    .m > span{transform:none !important;transition:none !important}
-    .panel.on{animation:none}
-    .strip .row.lit{--r:0px !important}
-  }
 </style>
 </head>
 <body>
@@ -562,12 +561,12 @@ Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
 <script>
 (function () {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* motion is always on. prefers-reduced-motion is deliberately not honoured here. */
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   /* smooth scrolling: lerp toward a target, wheel driven */
   var fine = window.matchMedia("(pointer: fine)").matches;
-  var smooth = !reduced && fine;
+  var smooth = fine;
   if (smooth) {
     var target = window.scrollY, current = window.scrollY, raf = null;
     var maxY = function () { return document.documentElement.scrollHeight - window.innerHeight; };
@@ -604,7 +603,7 @@ Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
       e.preventDefault();
       var y = el.getBoundingClientRect().top + window.scrollY - 92;
       if (window.__sm) window.__sm.set(y);
-      else window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+      else window.scrollTo({ top: y, behavior: "smooth" });
     });
   });
 
@@ -616,10 +615,7 @@ Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
       io.unobserve(en.target);
     });
   }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("[data-rv]").forEach(function (el) {
-    if (reduced) { el.classList.add("in"); return; }
-    io.observe(el);
-  });
+  document.querySelectorAll("[data-rv]").forEach(function (el) { io.observe(el); });
 
   /* nav morph + progress */
   var nav = document.getElementById("nav");
@@ -676,8 +672,6 @@ Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
       });
     }
 
-    if (reduced) return;
-
     var prev = window.scrollY, vel = 0;
     var loop = function () {
       var y = window.scrollY;
@@ -718,7 +712,6 @@ Carl Sans by Ascy, https://github.com/Ascyfr/carl-sans</code></pre></div>
       s.textContent = c;
       box.appendChild(s);
     });
-    if (reduced) return;
     /* measure each glyph relative to the grid so the effect survives scrolling */
     var items = [].map.call(box.children, function (el) { return { el: el, cx: 0, cy: 0 }; });
     var measure = function () {

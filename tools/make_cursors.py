@@ -1,93 +1,91 @@
 """Build src/cursors.json, the cursor set inlined into index.html.
 
-The site uses a dark pixel-art cursor pack (arrow, link hand, text I-beam, precision
-crosshair). The pack's own arrow ships bundled with an orange "?" help badge, so this
-script rebuilds a clean arrow from it: keep the largest dark blob (the arrow), re-draw a
-white outline around it, add a faint outer glow, and export at 48px with a hotspot.
+Reads Windows .cur files (a .cur is an icon container with a hotspot instead of a
+planes/bit-count field) and pulls out the 32px frame plus its hotspot for each state the
+site uses. Keeping the native 32px frame means the cursor renders at the system cursor
+size instead of being scaled up and getting chunky.
 
-Point SOURCE at the unpacked pack before running:
+    python3 tools/make_cursors.py /path/to/cursor-pack
 
-    python3 tools/make_cursors.py /path/to/unpacked-pack
+Expected file names in the pack:
 
-Only needs to be re-run if the cursor art changes. The result is committed, so building
-the site does not require this step.
+    01_normal_arrow.cur          04_link_hand.cur        05_grab_openhand.cur
+    07_resize_horizontal.cur     14_precision_cross.cur  15_text_beam.cur
+
+The animated .ani variants (working / busy) are not used: CSS cursor images are static
+in Chrome and Edge, so they would just sit on frame one.
+
+The output is committed, so a normal site build never needs to run this.
 """
 import base64
-import glob
 import io
 import json
 import os
+import struct
 import sys
 
-import numpy as np
 from PIL import Image
-from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZE = 48
+SIZE = 32  # native frame; do not upscale
+
+# key in cursors.json -> file in the pack
+MAP = {
+    "arrow": "01_normal_arrow.cur",
+    "link": "04_link_hand.cur",
+    "grab": "05_grab_openhand.cur",
+    "resize": "07_resize_horizontal.cur",
+    "cross": "14_precision_cross.cur",
+    "text": "15_text_beam.cur",
+}
 
 
-def data_uri(im):
-    buf = io.BytesIO()
-    im.convert("RGBA").save(buf, "PNG", optimize=True)
-    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+def frames(path):
+    """Yield (width, height, hotspot, png_bytes) for every frame in a .cur file."""
+    data = open(path, "rb").read()
+    reserved, kind, count = struct.unpack_from("<HHH", data, 0)
+    if kind != 2:
+        raise ValueError(f"{path} is not a cursor (type {kind})")
+    for i in range(count):
+        w, h, colors, res, xhot, yhot, size, offset = struct.unpack_from("<BBBBHHII", data, 6 + i * 16)
+        blob = data[offset:offset + size]
+        if blob[:8] == b"\x89PNG\r\n\x1a\n":
+            img = Image.open(io.BytesIO(blob)).convert("RGBA")
+        else:
+            # wrap the DIB frame in a one-image .ico so Pillow can decode it
+            ico = (struct.pack("<HHH", 0, 1, 1)
+                   + struct.pack("<BBBBHHII", w or 256, h or 256, 0, 0, 1, 32, size, 22)
+                   + blob)
+            img = Image.open(io.BytesIO(ico)).convert("RGBA")
+        buf = io.BytesIO()
+        img.save(buf, "PNG", optimize=True)
+        yield (w or 256), (h or 256), (xhot, yhot), buf.getvalue()
 
 
-def tip(im):
-    a = np.array(im.convert("RGBA"))
-    ys, xs = np.where(a[..., 3] > 80)
-    i = np.argmin(ys * 1000 + xs)
-    return int(xs[i]), int(ys[i])
-
-
-def centre(im):
-    a = np.array(im.convert("RGBA"))
-    ys, xs = np.where(a[..., 3] > 80)
-    return int((xs.min() + xs.max()) / 2), int((ys.min() + ys.max()) / 2)
-
-
-def rebuild_arrow(path):
-    im = Image.open(path).convert("RGBA")
-    a = np.array(im).astype(int)
-    lum = a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
-    dark = (lum < 140) & (a[..., 3] > 90)
-    lab, n = ndimage.label(dark)
-    sizes = ndimage.sum(dark, lab, range(1, n + 1))
-    body = lab == (np.argmax(sizes) + 1)          # the arrow, not the badge or its shadow
-    ring = ndimage.binary_dilation(body, iterations=3) & ~body
-    halo = (ndimage.binary_dilation(body, iterations=4)
-            & ~ndimage.binary_dilation(body, iterations=3))
-    out = np.zeros((*body.shape, 4), dtype=np.uint8)
-    out[ring] = (255, 255, 255, 255)
-    out[body] = (14, 14, 16, 255)
-    out[..., 3] = np.where(halo, 40, out[..., 3])
-    img = Image.fromarray(out)
-    arrow = img.crop(img.getbbox())
-    side = max(arrow.size) + 4
-    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-    canvas.paste(arrow, (2, 2))
-    small = canvas.resize((SIZE, SIZE), Image.LANCZOS)
-    sx = SIZE / side
-    a2 = np.array(canvas)
-    ys, xs = np.where(a2[..., 3] > 80)
-    i = np.argmin(ys * 1000 + xs)
-    return small, (round(xs[i] * sx), round(ys[i] * sx))
+def pick(path, size=SIZE):
+    """Return (data_uri, hotspot_x, hotspot_y) for the closest frame at `size`."""
+    best = None
+    for w, h, hot, png in frames(path):
+        if best is None or abs(w - size) < abs(best[0] - size):
+            best = (w, hot, png)
+    w, hot, png = best
+    if w != size:  # scale the frame and its hotspot together
+        img = Image.open(io.BytesIO(png)).convert("RGBA").resize((size, size), Image.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, "PNG", optimize=True)
+        png = buf.getvalue()
+        hot = (round(hot[0] * size / w), round(hot[1] * size / w))
+    return ("data:image/png;base64," + base64.b64encode(png).decode(), hot[0], hot[1])
 
 
 def main(pack):
-    def one(folder):
-        return Image.open(sorted(glob.glob(os.path.join(pack, folder, "*-1.png")))[0])
-
-    arrow, arrow_hot = rebuild_arrow(
-        sorted(glob.glob(os.path.join(pack, "Help", "*-4.png")))[0])
-
-    out = {
-        "arrow": (data_uri(arrow), *arrow_hot),
-        "link": (data_uri(one("Link")), *tip(one("Link"))),
-        "text": (data_uri(one("Text")), *centre(one("Text"))),
-        "precision": (data_uri(one("Precision")), *centre(one("Precision"))),
-        "move": (data_uri(one("Move")), *centre(one("Move"))),
-    }
+    out = {}
+    for key, name in MAP.items():
+        path = os.path.join(pack, name)
+        if not os.path.exists(path):
+            raise SystemExit(f"missing {path}")
+        out[key] = pick(path)
+        print(f"{key:8} {name:28} hotspot={out[key][1:]} {len(out[key][0]) / 1024:.1f} kB")
     dest = os.path.join(ROOT, "src", "cursors.json")
     json.dump(out, open(dest, "w"), separators=(",", ":"))
     print("wrote", dest, f"({os.path.getsize(dest) / 1024:.1f} kB)")

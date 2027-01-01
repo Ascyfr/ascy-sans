@@ -3,6 +3,27 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.1.1], 2027-01-01
+
+Cursor pack swapped, reduced-motion override removed.
+
+**Cursors**
+- New 17-state Windows cursor pack. `tools/make_cursors.py` parses the .cur containers
+  (icon frames plus a hotspot field) and pulls the native 32px frame for each state, so nothing is
+  upscaled and the cursor stays at system size instead of getting chunky.
+- States wired up: normal arrow as the default (hotspot 10,7), link hand on links and buttons
+  (12,6), text beam in the editable line, precision cross over the marquee, horizontal resize on
+  the size slider and an open grab hand while dragging it.
+- The animated .ani variants (working / busy) are deliberately unused: CSS cursor images are static
+  in Chrome and Edge, so they would freeze on frame one.
+- `assets/cursors/` holds the extracted 32px art, `src/cursors.json` the encoded set.
+
+**Motion**
+- `prefers-reduced-motion` is no longer honoured: the marquee, masked reveals, magnetic glyphs and
+  lerp scrolling all run regardless of the OS setting. The media query and every `reduced` guard
+  are gone, verified by loading the page with reduce-motion forced on and watching the marquee
+  transform keep changing.
+
 ## [3.1.0], 2027-01-01
 
 Header, cursor set, marquee spotlight, code highlighting, and a copy pass.

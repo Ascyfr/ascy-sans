@@ -27,7 +27,9 @@ out = (out
        .replace("__CUR_ARROW__", CURSORS["arrow"][0])
        .replace("__CUR_LINK__", CURSORS["link"][0])
        .replace("__CUR_TEXT__", CURSORS["text"][0])
-       .replace("__CUR_PRECISION__", CURSORS["precision"][0]))
+       .replace("__CUR_CROSS__", CURSORS["cross"][0])
+       .replace("__CUR_RESIZE__", CURSORS["resize"][0])
+       .replace("__CUR_GRAB__", CURSORS["grab"][0]))
 
 dest = os.path.join(ROOT, "index.html")
 with open(dest, "w", encoding="utf-8") as fh:
