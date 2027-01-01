@@ -3,6 +3,30 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.0.3] — 2027-01-01
+
+Landing page rebuilt as a type-led, container-free layout with real scroll motion.
+
+- **No containers.** Every card, panel, app-window and the hero mockup are gone. Structure comes
+  from whitespace, hairline rules and numbered section tags (01–06) — no boxes anywhere.
+- **Smooth scrolling.** Dependency-free lerp scrolling (~60 lines): wheel input is damped toward a
+  target scroll position on rAF, while keyboard, scrollbar and anchor jumps stay native and re-sync
+  the target. Disabled on touch devices and under `prefers-reduced-motion`.
+- **Motion that isn't a fade.** Nothing animates opacity. Headings and copy are split into
+  overflow-masked lines that slide up with a staggered `cubic-bezier(.16,1,.3,1)`; the hero and
+  sections reveal on `IntersectionObserver`; two full-bleed glyph marquees drift continuously and
+  speed up with scroll velocity; links wipe an underline from the left; the glyph grid lifts and
+  scales each letter on hover. Plus a scroll progress hairline and a nav that hides on scroll-down
+  and returns on scroll-up.
+- **Icon set drawn by hand.** A 13-symbol sprite on a 24px grid with 1.7 stroke (github, arrows,
+  copy, check, x, download, terminal, code, doc, type, scale, monitor, cube, print, play) — no icon
+  font, no CDN, no emoji.
+- Fixes: duplicate `id` collision that appended the glyph grid into the section element, hero
+  subtitle stuck at `translateY(120%)` by a specificity conflict, marquee sequences running together
+  without a separator, and copy buttons that were unreachable on touch (hover-only reveal).
+- Mobile: three nav links kept at 420px, hand-split headline masks replaced with a single flowing
+  mask so copy can wrap safely, no horizontal overflow at 390px.
+
 ## [3.0.2] — 2027-01-01
 
 The site is now set entirely in Carl Sans — no system or monospace fallback anywhere on the page.

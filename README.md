@@ -96,7 +96,7 @@ const carlSans = localFont({
 | `fonts/woff/` | Fallback for ancient browsers. |
 | `fonts/ttf/` | Desktop install (Windows/macOS/Linux), mobile, Photoshop, Figma, print. |
 | `css/carl-sans.css` | Ready-made `@font-face` rules + `.carl-sans` helpers. |
-| `index.html` | Landing page: interactive specimen + install docs. Entirely set in Carl Sans, fonts embedded so it works offline. |
+| `index.html` | Landing page: interactive specimen, install docs, glyph set. Type-led layout with no cards, smooth scroll and marquee motion, all set in Carl Sans, embedded so it works offline. |
 | `assets/CarlSans-Specimen.png` | Printable specimen sheet. |
 | `assets/badge.svg` | Optional badge for your README credit line. |
 | `src/build_carl_sans.py` | The whole typeface as code — every glyph is a list of curves. |
