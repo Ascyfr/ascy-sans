@@ -3,6 +3,21 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [3.0.4] — 2027-01-01
+
+The header is now a floating, rounded bar.
+
+- Fixed, inset from the top (14px) and the side gutters, capped at the 1044px content measure and
+  centred — so it reads as a pill hovering over the page instead of a full-width strip.
+- 999px radius, hairline border, translucent fill with `backdrop-filter: blur(20px) saturate(1.35)`
+  and a soft drop shadow, so content blurs underneath it as you scroll.
+- Stays visible at all times: the old hide-on-scroll-down behaviour is removed, since a floating bar
+  is meant to keep floating. State now only deepens the background/border once you leave the top.
+- GitHub link became a circular hover target inside the bar; nav height 56px desktop / 52px phone,
+  three links kept on small screens.
+- Anchor offset retuned to 92px to clear the floating bar; scroll progress hairline dimmed so it
+  doesn't compete with it.
+
 ## [3.0.3] — 2027-01-01
 
 Landing page rebuilt as a type-led, container-free layout with real scroll motion.
