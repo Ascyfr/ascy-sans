@@ -3,6 +3,12 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [4.1.1], 2027-01-01
+
+- The two hero buttons are gone. The hero is the wordmark, the sentence, and the marquee, which is
+  the whole point of the page. Install and credit stay in the nav and in their own sections.
+- Their CSS went with them, no dead rules left behind, and og.png was re-shot to match.
+
 ## [4.1.0], 2027-01-01
 
 Hero, buttons, tester and a phone pass.
