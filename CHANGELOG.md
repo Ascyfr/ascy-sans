@@ -3,6 +3,13 @@
 All notable changes to Carl Sans. This project ships human-readable versions in the repo
 (`v3.0.0`) and `Version 3.000` inside the font files.
 
+## [4.1.2], 2027-01-01
+
+- The og image is gone: file deleted, `og:image` and `twitter:image` tags removed, the Twitter card
+  falls back to `summary`, and the README no longer embeds or lists it. Title, description, URL,
+  canonical and the schema.org block stay, so link previews still carry the name, the blurb and the
+  creator.
+
 ## [4.1.1], 2027-01-01
 
 - The two hero buttons are gone. The hero is the wordmark, the sentence, and the marquee, which is

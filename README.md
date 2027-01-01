@@ -8,8 +8,6 @@ Made by **Ascy** · [ascy.is-a.dev](https://ascy.is-a.dev/) · [github.com/Ascyf
 
 [![Ascy Sans by Ascy](assets/badge.svg)](https://github.com/Ascyfr/ascy-sans)
 
-![Ascy Sans](assets/og.png)
-
 ---
 
 ## The one rule
@@ -112,7 +110,6 @@ const ascySans = localFont({
 | `assets/badge.svg` | Optional badge for your README credit line. |
 | `assets/logo.png` | The Ascy Sans mark, transparent. |
 | `assets/favicon.png` | Site icon, the mark on the page background. |
-| `assets/og.png` | The hero shot used for social previews. |
 | `assets/cursors/` | Cursor art used by the site (arrow, link, text, cross, resize, grab), 44px. |
 | `LICENSE` | Ascy Sans License 1.0. |
 
